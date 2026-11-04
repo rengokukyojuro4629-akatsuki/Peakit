@@ -220,6 +220,8 @@ const CFG={
   PHONE:"918126474629", MIN:100, FEE:30,
   // To get website orders by email: make a free key at web3forms.com and paste it here.
   KEY:"",
+  // Google Sheet log: paste your Apps Script Web app URL and your secret word.
+  SHEET:"https://script.google.com/macros/s/AKfycbxBp13VJV43T9DO1hXA82Rx0WKPuFSdCJnc5thE6ZoGkC3nkUVBpShsu5otSq2aA5Za2A/exec", TOKEN:"Shailugavethisidea",
   UPI:"upi://pay?pa=8126474629@kotakbank&pn=ADITYA%20KUMAR&cu=INR"
 };
 const VEG={
@@ -337,6 +339,10 @@ async function web(subject,fields){
     const j=await r.json();return j.success;
   }catch(e){return false}
 }
+async function logSheet(o,src){
+  if(!CFG.SHEET)return false;
+  try{await fetch(CFG.SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:CFG.TOKEN,name:o.name,phone:o.ph,address:o.addr+", Berinag",items:o.items,total:o.total,payment:o.pay,source:src})});return true}catch(e){return false}
+}
 const wa=text=>window.open(`https://wa.me/${CFG.PHONE}?text=${encodeURIComponent(text)}`,"_blank");
 
 function checkOrder(){
@@ -351,17 +357,20 @@ function checkOrder(){
   const lines=Object.keys(cart).map(id=>`• ${cart[id]} x ${all[id].name} = ₹${all[id].price*cart[id]}`).join("\n");
   const pay=$("pay").value==="upi"?"UPI (screenshot to follow)":"Cash on delivery";
   const text=`*New PEAKIT order*\n\n${lines}\n\nItems: ₹${t.sub}\nDelivery: ₹${t.fee}\n*Total: ₹${t.grand}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${ph}\nAddress: ${ad}, Berinag`;
-  return {name,ph,text};
+  return {name,ph,text,addr:ad,items:Object.keys(cart).map(id=>`${cart[id]} x ${all[id].name}`).join("; "),total:t.grand,pay};
 }
 $("send").onclick=()=>{
   const o=checkOrder(); if(!o)return;
-  wa(o.text); toast("Opening WhatsApp. Press send to place your order.");
+  wa(o.text); logSheet(o,"WhatsApp tapped"); toast("Opening WhatsApp. Press send to place your order.");
 };
 $("web").onclick=async()=>{
   const o=checkOrder(); if(!o)return;
-  if(!CFG.KEY){$("err").textContent="Website orders are not switched on yet. Please send your order on WhatsApp.";return}
+  if(!CFG.KEY&&!CFG.SHEET){$("err").textContent="Website orders are not switched on yet. Please send your order on WhatsApp.";return}
   const b=$("web"); b.disabled=true; b.textContent="Placing order...";
-  const ok=await web("New PEAKIT order",{name:o.name,phone:o.ph,message:o.text.replace(/\*/g,"")});
+  const jobs=[];
+  if(CFG.KEY)jobs.push(web("New PEAKIT order",{name:o.name,phone:o.ph,message:o.text.replace(/\*/g,"")}));
+  if(CFG.SHEET)jobs.push(logSheet(o,"Website"));
+  const ok=(await Promise.all(jobs)).some(Boolean);
   b.disabled=false; b.textContent="Place order on website";
   if(ok){cart={};render();toast("Order placed! We will call you to confirm.")}
   else $("err").textContent="Could not place the order. Please try again or use WhatsApp.";
