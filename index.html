@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/png;base64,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">
+<title>PEAKIT – Hill food, delivered fast | Berinag</title>
+<meta name="description" content="Order hot, fresh veg and non-veg food in Berinag. Flat ₹30 delivery.">
+<style>
+:root{--g:#1B4D3E;--gd:#12362b;--o:#F4A261;--cream:#fff8ef;--ink:#1d2b26;--mut:#5d6b65;--line:#e6dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:84px}
+a{color:inherit}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:8px}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.logo b{color:var(--o)}
+.hb{display:flex;gap:8px}
+.call,.join{font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:.9rem}
+.call{background:var(--o);color:var(--gd)}
+.join{border:2px solid var(--o);color:var(--o)}
+.hero{background:var(--g);color:#fff;padding:36px 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:54px;background:var(--cream);clip-path:polygon(0 100%,0 62%,14% 30%,26% 58%,41% 8%,57% 52%,70% 24%,84% 56%,100% 34%,100% 100%)}
+.badge{background:#3c3c3c;border-radius:22px;padding:12px 16px;display:inline-block;margin-bottom:18px}
+.badge img{width:120px;height:auto;display:block}
+.hero h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05;font-weight:900;max-width:11em}
+.hero p{margin:14px 0 24px;max-width:30em;color:#d4e6de}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--o);color:var(--gd);font-weight:800;padding:13px 24px;border-radius:12px;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.tag{display:block;margin-top:14px;color:#d4e6de;font-size:.9rem}
+.closed{display:none;background:#b3261e;color:#fff;text-align:center;padding:13px 18px;font-weight:900;font-size:1.15rem;position:sticky;top:58px;z-index:19}
+.closed small{display:block;font-weight:400;font-size:.85rem;margin-top:2px}
+body.shut .closed{display:block}
+body.shut .add,body.shut .qty button{opacity:.45;pointer-events:none}
+body.shut #send,body.shut #web{background:#9aa5a0;pointer-events:none}
+section{padding:30px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.mode{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}
+.mode button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.mode button.on{background:var(--g);color:#fff}
+.dot{display:inline-block;flex:none;width:14px;height:14px;border:2px solid;border-radius:3px;position:relative;background:#fff;vertical-align:-2px;margin-right:6px}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.mode .dot{margin:0}
+.dv{color:#1faa59}.dn{color:#c62828}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.tab{white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--g);border-color:var(--g);color:#fff}
+.layout{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:820px){.layout{grid-template-columns:1.5fr 1fr;align-items:start}.cartbox{position:sticky;top:74px}body{padding-bottom:0}.fab{display:none!important}}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.item h4{font-size:1rem}
+.item p{font-size:.85rem;color:var(--mut)}
+.price{color:var(--g);font-weight:900;margin-top:3px}
+.add{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}
+.qty{display:flex;align-items:center;gap:6px;background:#e3f1ea;border-radius:10px;padding:4px}
+.qty button{width:30px;height:30px;border:0;border-radius:8px;background:#fff;font-weight:900;cursor:pointer;color:var(--g)}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.cartbox{background:#fff;border:2px solid var(--g);border-radius:16px;padding:16px}
+.cartbox h3{margin-bottom:10px}
+label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfc5b3;border-radius:10px;background:#fff}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;justify-content:space-between;font-size:.92rem;padding:3px 0}
+.total{font-size:1.1rem;font-weight:900;border-top:2px dashed var(--line);margin-top:8px;padding-top:8px}
+.empty{color:var(--mut);font-size:.9rem;padding:6px 0}
+.err{color:#b3261e;font-size:.85rem;margin-top:8px;min-height:1.2em}
+.wa{width:100%;margin-top:10px;background:#1faa59;color:#fff;font-size:1rem}
+.wb{width:100%;margin-top:8px;background:var(--g);color:#fff;font-size:1rem}
+.upi{background:#f1f8f4;border:1px dashed var(--g);border-radius:12px;padding:12px;margin-top:10px;text-align:center;font-size:.85rem}
+.upi svg{width:170px;height:170px;border:6px solid #fff;border-radius:8px;display:block;margin:8px auto}
+.upi .btn{padding:9px 16px;font-size:.9rem;background:var(--g);color:#fff}
+.steps,.joins{display:grid;gap:12px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}.joins{grid-template-columns:repeat(2,1fr)}}
+.step,.jcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b,.jcard b{display:block;margin-bottom:4px}
+.jcard p{color:var(--mut);font-size:.92rem;margin-bottom:12px}
+.fee{background:#fff;border:2px solid var(--o);border-radius:14px;padding:16px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:8px;color:var(--mut)}
+footer{background:var(--gd);color:#cfe3da;padding:28px 0;text-align:center}
+footer a{color:var(--o);font-weight:700}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;text-decoration:none}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:10px;z-index:60;display:none;font-size:.9rem;width:max-content;max-width:92%;text-align:center}
+dialog{border:0;border-radius:18px;padding:0;width:calc(100% - 28px);max-width:440px;margin:auto;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dbody{padding:20px}
+.dbody h3{font-size:1.25rem}
+.dbody .note{font-size:.85rem;color:var(--mut);margin:4px 0 8px}
+.dbody .x{float:right;border:0;background:#eee;border-radius:8px;width:34px;height:34px;font-size:1.1rem;cursor:pointer}
+.ck{display:flex;align-items:flex-start;font-weight:400;font-size:.88rem;margin-top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">PEAK<b>IT</b></a>
+  <div class="hb"><a class="join" href="#joinus">Join us</a><a class="call" href="tel:+918126474629">Call</a></div>
+</div></header>
+
+<div class="closed" id="closed" role="status">CLOSED FOR NOW 🫶🏻<small>We take orders every day, 10 am to 9 pm.</small></div>
+
+<div class="hero" id="top"><div class="wrap">
+  <div class="badge"><img src="data:image/png;base64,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" alt="PEAKIT logo"></div>
+  <h1>Hill food, delivered fast.</h1>
+  <p>Veg and non-veg meals, momos, sweets and more from Berinag kitchens, brought to your door while it is still hot.</p>
+  <a class="btn" href="#order">Order now</a>
+  <span class="tag">Open daily, 10 am to 9 pm. Flat ₹30 delivery.</span>
+</div></div>
+
+<section id="order"><div class="wrap">
+  <h2>Pick your food</h2>
+  <p class="sub">Add items, enter your address, and place your order.</p>
+  <div class="mode" role="group" aria-label="Food type">
+    <button type="button" id="mveg" class="on" aria-pressed="true"><i class="dot dv"></i>Veg</button>
+    <button type="button" id="mnon" aria-pressed="false"><i class="dot dn"></i>Non-veg</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="layout">
+    <div id="menu"></div>
+    <aside class="cartbox" id="cart">
+      <h3>Your order</h3>
+      <div id="lines"></div>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" placeholder="Full name">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number">
+      <label for="addr">Delivery address in Berinag</label>
+      <textarea id="addr" rows="2" placeholder="House no., street, nearby landmark"></textarea>
+      <label for="pay">Payment</label>
+      <select id="pay"><option value="cod">Cash on delivery</option><option value="upi">UPI, pay now with QR</option></select>
+      <div class="upi" id="upi" hidden>Scan to pay <b id="upiamt"></b> to ADITYA KUMAR<svg role="img" aria-label="UPI QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><g fill="#000"><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="29" y="2" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="31" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="23" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="26" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="32" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="34" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="29" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="31" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="26" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="29" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="26" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="33" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="25" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="29" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="31" y="12" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="31" y="15" width="1" height="1"/><rect x="32" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="25" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="30" y="16" width="1" height="1"/><rect x="31" y="16" width="1" height="1"/><rect x="32" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="33" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="34" y="18" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="25" y="20" width="1" height="1"/><rect x="28" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="31" y="21" width="1" height="1"/><rect x="34" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="2" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="32" y="23" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="7" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="31" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="5" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="34" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="3" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="23" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="34" y="26" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="33" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="33" y="28" width="1" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="22" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="31" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="10" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="34" y="30" width="1" height="1"/><rect x="2" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="6" y="31" width="1" height="1"/><rect x="8" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="19" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="31" y="31" width="1" height="1"/><rect x="2" y="32" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="5" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="15" y="32" width="1" height="1"/><rect x="17" y="32" width="1" height="1"/><rect x="22" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="14" y="33" width="1" height="1"/><rect x="15" y="33" width="1" height="1"/><rect x="17" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="19" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="22" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="31" y="33" width="1" height="1"/><rect x="2" y="34" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="5" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="7" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="10" y="34" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="14" y="34" width="1" height="1"/><rect x="19" y="34" width="1" height="1"/><rect x="23" y="34" width="1" height="1"/><rect x="25" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="27" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="29" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/></g></svg><a class="btn" id="upilink" href="#">Pay with UPI app</a><p style="margin-top:8px">After paying, share your payment screenshot with us on WhatsApp.</p></div>
+      <div class="row" style="margin-top:12px"><span>Items total</span><span id="sub">₹0</span></div>
+      <div class="row"><span>Delivery fee</span><span id="fee">₹0</span></div>
+      <div class="row total"><span>Total</span><span id="grand">₹0</span></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn wb" id="web">Place order on website</button>
+      <button class="btn wa" id="send">Send order on WhatsApp</button>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps" style="margin-top:12px">
+    <div class="step"><b>Pick your food</b>Choose veg or non-veg, from breakfast to desserts.</div>
+    <div class="step"><b>Add your address</b>Tell us where in Berinag to deliver.</div>
+    <div class="step"><b>Get it at your door</b>We confirm your order and bring it hot.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="fee">Delivery is a flat ₹30 on every order in Berinag. No hidden charges.</div>
+</div></section>
+
+<section id="joinus"><div class="wrap">
+  <h2>Join PEAKIT</h2>
+  <p class="sub">Grow with your town's own delivery service.</p>
+  <div class="joins">
+    <div class="jcard"><b>Become a delivery partner</b><p>Have a bike, scooter or cycle? Earn by delivering food around Berinag.</p><button class="btn" data-open="dlgD">Join us</button></div>
+    <div class="jcard"><b>List your restaurant or hotel</b><p>Have a shop or hotel in Berinag? Sell your food to more customers through PEAKIT.</p><button class="btn" data-open="dlgR">Join us</button></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>How do I pay?</summary><p>Pay cash on delivery, or pay now by UPI using the QR in the order form.</p></details>
+  <details><summary>What is the minimum order?</summary><p>The minimum order is ₹100 for items, before the delivery fee.</p></details>
+  <details><summary>How long does delivery take?</summary><p>Usually about 30 minutes. It can take longer in rain or heavy traffic. We take orders from 10 am to 9 pm.</p></details>
+  <details><summary>Do you deliver everywhere in Berinag?</summary><p>Yes, for a flat ₹30. If you are on the edge of town, call or WhatsApp us on 8126474629 first.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>PEAKIT</b> · Berinag, Uttarakhand</p>
+  <p style="margin-top:6px">Open daily, 10 am to 9 pm</p>
+  <p style="margin-top:6px">Call or WhatsApp: <a href="tel:+918126474629">8126474629</a></p>
+</div></footer>
+
+<a class="fab" href="#cart"><span id="fabn">View cart</span><span id="fabt">₹0</span></a>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlgD"><form class="dbody" data-kind="Delivery partner application">
+  <button type="button" class="x" data-close aria-label="Close">✕</button>
+  <h3>Become a delivery partner</h3>
+  <p class="note">Fill this in and we will call you to meet in person.</p>
+  <label>Full name<input name="Full name" required autocomplete="name"></label>
+  <label>Phone number<input name="Phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></label>
+  <label>Your area or village<input name="Area" required></label>
+  <label>Vehicle<select name="Vehicle"><option>Bike</option><option>Scooter</option><option>Cycle</option><option>No vehicle</option></select></label>
+  <label>Driving licence<select name="Driving licence"><option>Yes</option><option>No</option><option>Applying</option></select></label>
+  <label>Anything else (optional)<textarea name="Notes" rows="2"></textarea></label>
+  <div class="err" role="alert"></div>
+  <button class="btn wb" type="submit">Send application</button>
+</form></dialog>
+
+<dialog id="dlgR"><form class="dbody" data-kind="Restaurant or hotel application">
+  <button type="button" class="x" data-close aria-label="Close">✕</button>
+  <h3>List your restaurant or hotel</h3>
+  <p class="note">We visit every restaurant and hotel in person before approval. Home kitchens are not accepted.</p>
+  <label>Owner name<input name="Owner name" required autocomplete="name"></label>
+  <label>Phone number<input name="Phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></label>
+  <label>Restaurant or hotel name<input name="Business name" required></label>
+  <label>Type<select name="Type"><option>Restaurant</option><option>Hotel</option><option>Dhaba</option><option>Sweet shop</option><option>Cafe</option><option>Other</option></select></label>
+  <label>Shop address in Berinag<textarea name="Address" rows="2" required></textarea></label>
+  <label>FSSAI licence number (optional)<input name="FSSAI"></label>
+  <label class="ck"><input type="checkbox" name="Has shop or premises" value="Yes" required>My food business runs from a shop or hotel, not from home.</label>
+  <div class="err" role="alert"></div>
+  <button class="btn wb" type="submit">Send application</button>
+</form></dialog>
+
+<script>
+const CFG={
+  PHONE:"918126474629", MIN:100, FEE:30,
+  // To get website orders by email: make a free key at web3forms.com and paste it here.
+  KEY:"",
+  UPI:"upi://pay?pa=8126474629@kotakbank&pn=ADITYA%20KUMAR&cu=INR"
+};
+const VEG={
+ "Breakfast":[
+  ["b1","Aloo Paratha with Curd",80,"Fresh, with butter and pickle"],
+  ["b2","Veg Club Sandwich",90,"Toasted with veggies and cheese"],
+  ["b3","Pahadi Chai & Samosa (2 pcs)",60,"Crispy samosas with spiced tea"],
+  ["b4","Puri Sabzi",100,"4 fluffy puris with potato curry"]],
+ "Lunch":[
+  ["l1","Aloo Gutuk & Puri Thali",150,"Kumaoni meal with bhang chutney"],
+  ["l2","Special Veg Thali",180,"2 sabzi, dal, rice, 4 chapatis, salad, raita"],
+  ["l3","Butter Tawa Roti (per pc)",15,"Whole wheat roti with butter"],
+  ["l4","Dal Tadka with Jeera Rice",140,"Ghee-tempered dal, cumin rice"]],
+ "Dinner":[
+  ["d1","Paneer Butter Masala Combo",220,"Rich gravy with 3 butter naan or rice"],
+  ["d2","Mix Veg Curry with 4 Chapatis",160,"Seasonal vegetables in local spices"],
+  ["d3","Pahadi Bhatt Ki Churkani Thali",170,"Black soybean curry with rice"],
+  ["d4","Plain Tawa Chapati (per pc)",12,"Soft wheat chapati"]],
+ "Fast Food":[
+  ["f1","Veg Steam Momos (10 pcs)",100,"With spicy red chutney"],
+  ["f2","Fried Cheese Momos (10 pcs)",140,"Crispy and cheese-filled"],
+  ["f3","Veg Chowmein",110,"Street-style wok-tossed noodles"],
+  ["f4","Crispy Veg Burger",80,"Patty with lettuce and mayo"]],
+ "Sweets":[
+  ["s1","Berinag Bal Mithai (250g)",180,"Roasted khoya with sugar balls"],
+  ["s2","Singodi (pack of 4)",140,"Khoya wrapped in malu leaf"],
+  ["s3","Hot Gulab Jamun (2 pcs)",60,"Soft, in cardamom syrup"]],
+ "Desserts":[
+  ["x1","Saffron Kheer",90,"Rice pudding with almonds and pistachios"],
+  ["x2","Vanilla Ice Cream Sundae",100,"Two scoops with chocolate sauce"],
+  ["x3","Gajar Ka Halwa",120,"Warm carrot halwa in pure ghee"]]
+};
+const NON={
+ "Breakfast":[
+  ["n1","Egg Bhurji with Pav",70,"Spiced scrambled eggs, 2 buttered pav"],
+  ["n2","Chicken Keema Paratha",120,"Stuffed paratha with curd and pickle"],
+  ["n3","Egg Omelette Sandwich",80,"Masala omelette in toasted bread"],
+  ["n4","Chicken Sandwich",110,"Grilled chicken, veggies and cheese"]],
+ "Lunch":[
+  ["n5","Chicken Curry Rice Plate",170,"Home-style chicken curry, rice, salad"],
+  ["n6","Chicken Thali",220,"Chicken curry, dal, rice, 4 chapatis, salad"],
+  ["n7","Egg Curry with Rice",130,"Spiced egg curry with steamed rice"],
+  ["n8","Chicken Biryani",180,"Fragrant rice with chicken and raita"]],
+ "Dinner":[
+  ["n9","Butter Chicken Combo",280,"Creamy butter chicken with 3 naan or rice"],
+  ["n10","Chicken Masala with 4 Chapatis",220,"Thick masala gravy, fresh chapatis"],
+  ["n11","Chicken Kadhai with Rice",230,"Kadhai-style chicken with steamed rice"],
+  ["n12","Egg Curry with 4 Chapatis",150,"Egg curry with fresh chapatis"]],
+ "Fast Food":[
+  ["n13","Chicken Steam Momos (10 pcs)",120,"With spicy red chutney"],
+  ["n14","Chicken Fried Momos (10 pcs)",150,"Crispy fried chicken momos"],
+  ["n15","Chicken Chowmein",130,"Street-style wok-tossed noodles"],
+  ["n16","Chicken Fried Rice",130,"Wok-tossed rice with chicken and veggies"],
+  ["n17","Chicken Burger",100,"Crispy chicken patty, lettuce and mayo"],
+  ["n18","Chicken Roll",90,"Chicken tikka wrapped in a rumali roti"]],
+ "Sweets":VEG["Sweets"], "Desserts":VEG["Desserts"]
+};
+const $=id=>document.getElementById(id);
+const all={};
+[VEG,NON].forEach(M=>Object.values(M).flat().forEach(i=>all[i[0]]={id:i[0],name:i[1],price:i[2],desc:i[3],non:i[0][0]==="n"}));
+let mode="veg", cat="Breakfast", cart={};
+const cur=()=>mode==="veg"?VEG:NON;
+
+function isOpen(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"numeric",hourCycle:"h23"}).format(new Date());const h=parseInt(p,10);return h>=10&&h<21}
+function shut(){document.body.classList.toggle("shut",!isOpen())}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3200)}
+
+function tabs(){
+  $("tabs").innerHTML=Object.keys(cur()).map(c=>`<button class="tab ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function menu(){
+  $("menu").innerHTML=cur()[cat].map(m=>{
+    const i=all[m[0]], n=cart[i.id]||0;
+    const ctl=n?`<div class="qty"><button data-d="-1" data-i="${i.id}" aria-label="Remove one">−</button><span>${n}</span><button data-d="1" data-i="${i.id}" aria-label="Add one">+</button></div>`
+               :`<button class="add" data-d="1" data-i="${i.id}">Add</button>`;
+    return `<div class="item"><div><h4><i class="dot ${i.non?"dn":"dv"}"></i>${i.name}</h4><p>${i.desc}</p><div class="price">₹${i.price}</div></div>${ctl}</div>`;
+  }).join("");
+}
+function totals(){
+  const sub=Object.entries(cart).reduce((s,[id,n])=>s+all[id].price*n,0);
+  const fee=sub>0?CFG.FEE:0;
+  return {sub,fee,grand:sub+fee};
+}
+function render(){
+  const t=totals(), ids=Object.keys(cart);
+  $("lines").innerHTML=ids.length?ids.map(id=>`<div class="row"><span>${cart[id]} × ${all[id].name}</span><span>₹${all[id].price*cart[id]}</span></div>`).join(""):`<p class="empty">Your cart is empty. Add something tasty.</p>`;
+  $("sub").textContent="₹"+t.sub; $("fee").textContent="₹"+t.fee; $("grand").textContent="₹"+t.grand;
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  $("fabn").textContent=count?`View cart (${count})`:"View cart"; $("fabt").textContent="₹"+t.grand;
+  menu();
+  $("upi").hidden=$("pay").value!=="upi";
+  $("upiamt").textContent="₹"+t.grand;
+  $("upilink").href=CFG.UPI+"&am="+t.grand+"&tn=PEAKIT%20order";
+}
+function setMode(m){
+  mode=m; if(!cur()[cat])cat="Breakfast";
+  $("mveg").classList.toggle("on",m==="veg");$("mnon").classList.toggle("on",m==="non");
+  $("mveg").setAttribute("aria-pressed",m==="veg");$("mnon").setAttribute("aria-pressed",m==="non");
+  tabs();menu();
+}
+$("mveg").onclick=()=>setMode("veg");
+$("mnon").onclick=()=>setMode("non");
+$("tabs").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;tabs();menu()}};
+$("menu").onclick=e=>{
+  const id=e.target.dataset.i; if(!id)return;
+  cart[id]=(cart[id]||0)+Number(e.target.dataset.d);
+  if(cart[id]<=0)delete cart[id];
+  render();
+};
+$("pay").onchange=render;
+
+async function web(subject,fields){
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CFG.KEY,subject,from_name:"PEAKIT website",...fields})});
+    const j=await r.json();return j.success;
+  }catch(e){return false}
+}
+const wa=text=>window.open(`https://wa.me/${CFG.PHONE}?text=${encodeURIComponent(text)}`,"_blank");
+
+function checkOrder(){
+  const t=totals(), name=$("name").value.trim(), ph=$("phone").value.trim(), ad=$("addr").value.trim(), err=$("err");
+  err.textContent="";
+  if(!isOpen()){err.textContent="CLOSED FOR NOW. Orders open 10 am to 9 pm.";return null}
+  if(!t.sub){err.textContent="Add at least one item to your order.";return null}
+  if(t.sub<CFG.MIN){err.textContent=`Minimum order is ₹${CFG.MIN} for items.`;return null}
+  if(!name){err.textContent="Enter your name.";return null}
+  if(!/^[6-9]\d{9}$/.test(ph)){err.textContent="Enter a valid 10-digit mobile number.";return null}
+  if(!ad){err.textContent="Enter your delivery address.";return null}
+  const lines=Object.keys(cart).map(id=>`• ${cart[id]} x ${all[id].name} = ₹${all[id].price*cart[id]}`).join("\n");
+  const pay=$("pay").value==="upi"?"UPI (screenshot to follow)":"Cash on delivery";
+  const text=`*New PEAKIT order*\n\n${lines}\n\nItems: ₹${t.sub}\nDelivery: ₹${t.fee}\n*Total: ₹${t.grand}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${ph}\nAddress: ${ad}, Berinag`;
+  return {name,ph,text};
+}
+$("send").onclick=()=>{
+  const o=checkOrder(); if(!o)return;
+  wa(o.text); toast("Opening WhatsApp. Press send to place your order.");
+};
+$("web").onclick=async()=>{
+  const o=checkOrder(); if(!o)return;
+  if(!CFG.KEY){$("err").textContent="Website orders are not switched on yet. Please send your order on WhatsApp.";return}
+  const b=$("web"); b.disabled=true; b.textContent="Placing order...";
+  const ok=await web("New PEAKIT order",{name:o.name,phone:o.ph,message:o.text.replace(/\*/g,"")});
+  b.disabled=false; b.textContent="Place order on website";
+  if(ok){cart={};render();toast("Order placed! We will call you to confirm.")}
+  else $("err").textContent="Could not place the order. Please try again or use WhatsApp.";
+};
+
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>$(b.dataset.open).showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog form").forEach(f=>f.onsubmit=async e=>{
+  e.preventDefault();
+  const d=new FormData(f), err=f.querySelector(".err"), ph=String(d.get("Phone")).trim();
+  err.textContent="";
+  if(!/^[6-9]\d{9}$/.test(ph)){err.textContent="Enter a valid 10-digit mobile number.";return}
+  const text=`New ${f.dataset.kind}\n`+[...d.entries()].map(([k,v])=>`${k}: ${String(v).trim()}`).join("\n");
+  if(!CFG.KEY){wa(text);f.closest("dialog").close();f.reset();toast("Opening WhatsApp. Press send to apply.");return}
+  const b=f.querySelector("[type=submit]"); b.disabled=true;
+  const ok=await web(f.dataset.kind,{name:String(d.get(f.elements[1].name)),phone:ph,message:text});
+  b.disabled=false;
+  if(ok){f.closest("dialog").close();f.reset();toast("Thanks! We will call you soon.")}
+  else err.textContent="Could not send right now. Please WhatsApp us on 8126474629.";
+});
+
+shut();setInterval(shut,60000);tabs();render();
+</script>
+</body>
+</html>
