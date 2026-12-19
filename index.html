@@ -1,398 +1,650 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/png;base64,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">
-<title>PEAKIT – Hill food, delivered fast | Berinag</title>
-<meta name="description" content="Order hot, fresh veg and non-veg food in Berinag. Flat ₹30 delivery.">
-<style>
-:root{--g:#1B4D3E;--gd:#12362b;--o:#F4A261;--cream:#fff8ef;--ink:#1d2b26;--mut:#5d6b65;--line:#e6dccb}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:84px}
-a{color:inherit}
-button,select,input,textarea{font:inherit}
-:focus-visible{outline:3px solid var(--o);outline-offset:2px}
-.wrap{max-width:960px;margin:0 auto;padding:0 18px}
-header{background:var(--g);color:#fff;position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:8px}
-.logo{font-size:1.5rem;font-weight:900;letter-spacing:.5px;text-decoration:none}
-.logo b{color:var(--o)}
-.hb{display:flex;gap:8px}
-.call,.join{font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:.9rem}
-.call{background:var(--o);color:var(--gd)}
-.join{border:2px solid var(--o);color:var(--o)}
-.hero{background:var(--g);color:#fff;padding:36px 0 70px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:54px;background:var(--cream);clip-path:polygon(0 100%,0 62%,14% 30%,26% 58%,41% 8%,57% 52%,70% 24%,84% 56%,100% 34%,100% 100%)}
-.badge{background:#3c3c3c;border-radius:22px;padding:12px 16px;display:inline-block;margin-bottom:18px}
-.badge img{width:120px;height:auto;display:block}
-.hero h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05;font-weight:900;max-width:11em}
-.hero p{margin:14px 0 24px;max-width:30em;color:#d4e6de}
-.btn{display:inline-block;border:0;cursor:pointer;background:var(--o);color:var(--gd);font-weight:800;padding:13px 24px;border-radius:12px;text-decoration:none}
-.btn:hover{filter:brightness(1.07)}
-.btn[disabled]{opacity:.6;cursor:wait}
-.tag{display:block;margin-top:14px;color:#d4e6de;font-size:.9rem}
-.closed{display:none;background:#b3261e;color:#fff;text-align:center;padding:13px 18px;font-weight:900;font-size:1.15rem;position:sticky;top:58px;z-index:19}
-.closed small{display:block;font-weight:400;font-size:.85rem;margin-top:2px}
-body.shut .closed{display:block}
-body.shut .add,body.shut .qty button{opacity:.45;pointer-events:none}
-body.shut #send,body.shut #web{background:#9aa5a0;pointer-events:none}
-section{padding:30px 0}
-h2{font-size:1.5rem;margin-bottom:6px}
-.sub{color:var(--mut);margin-bottom:18px}
-.mode{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}
-.mode button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink)}
-.mode button.on{background:var(--g);color:#fff}
-.dot{display:inline-block;flex:none;width:14px;height:14px;border:2px solid;border-radius:3px;position:relative;background:#fff;vertical-align:-2px;margin-right:6px}
-.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
-.mode .dot{margin:0}
-.dv{color:#1faa59}.dn{color:#c62828}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-.tab{white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--ink)}
-.tab.on{background:var(--g);border-color:var(--g);color:#fff}
-.layout{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:820px){.layout{grid-template-columns:1.5fr 1fr;align-items:start}.cartbox{position:sticky;top:74px}body{padding-bottom:0}.fab{display:none!important}}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
-.item h4{font-size:1rem}
-.item p{font-size:.85rem;color:var(--mut)}
-.price{color:var(--g);font-weight:900;margin-top:3px}
-.add{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}
-.qty{display:flex;align-items:center;gap:6px;background:#e3f1ea;border-radius:10px;padding:4px}
-.qty button{width:30px;height:30px;border:0;border-radius:8px;background:#fff;font-weight:900;cursor:pointer;color:var(--g)}
-.qty span{min-width:20px;text-align:center;font-weight:800}
-.cartbox{background:#fff;border:2px solid var(--g);border-radius:16px;padding:16px}
-.cartbox h3{margin-bottom:10px}
-label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cfc5b3;border-radius:10px;background:#fff}
-input[type=checkbox]{width:auto;margin-right:8px}
-.row{display:flex;justify-content:space-between;font-size:.92rem;padding:3px 0}
-.total{font-size:1.1rem;font-weight:900;border-top:2px dashed var(--line);margin-top:8px;padding-top:8px}
-.empty{color:var(--mut);font-size:.9rem;padding:6px 0}
-.err{color:#b3261e;font-size:.85rem;margin-top:8px;min-height:1.2em}
-.wa{width:100%;margin-top:10px;background:#1faa59;color:#fff;font-size:1rem}
-.wb{width:100%;margin-top:8px;background:var(--g);color:#fff;font-size:1rem}
-.upi{background:#f1f8f4;border:1px dashed var(--g);border-radius:12px;padding:12px;margin-top:10px;text-align:center;font-size:.85rem}
-.upi svg{width:170px;height:170px;border:6px solid #fff;border-radius:8px;display:block;margin:8px auto}
-.upi .btn{padding:9px 16px;font-size:.9rem;background:var(--g);color:#fff}
-.steps,.joins{display:grid;gap:12px}
-@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}.joins{grid-template-columns:repeat(2,1fr)}}
-.step,.jcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.step b,.jcard b{display:block;margin-bottom:4px}
-.jcard p{color:var(--mut);font-size:.92rem;margin-bottom:12px}
-.fee{background:#fff;border:2px solid var(--o);border-radius:14px;padding:16px;font-weight:700}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-summary{font-weight:700;cursor:pointer}
-details p{margin-top:8px;color:var(--mut)}
-footer{background:var(--gd);color:#cfe3da;padding:28px 0;text-align:center}
-footer a{color:var(--o);font-weight:700}
-.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;text-decoration:none}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:10px;z-index:60;display:none;font-size:.9rem;width:max-content;max-width:92%;text-align:center}
-dialog{border:0;border-radius:18px;padding:0;width:calc(100% - 28px);max-width:440px;margin:auto;max-height:92vh}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-.dbody{padding:20px}
-.dbody h3{font-size:1.25rem}
-.dbody .note{font-size:.85rem;color:var(--mut);margin:4px 0 8px}
-.dbody .x{float:right;border:0;background:#eee;border-radius:8px;width:34px;height:34px;font-size:1.1rem;cursor:pointer}
-.ck{display:flex;align-items:flex-start;font-weight:400;font-size:.88rem;margin-top:12px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<header><div class="wrap">
-  <a class="logo" href="#top">PEAK<b>IT</b></a>
-  <div class="hb"><a class="join" href="#joinus">Join us</a><a class="call" href="tel:+918126474629">Call</a></div>
-</div></header>
-
-<div class="closed" id="closed" role="status">CLOSED FOR NOW 🫶🏻<small>We take orders every day, 10 am to 9 pm.</small></div>
-
-<div class="hero" id="top"><div class="wrap">
-  <div class="badge"><img src="data:image/png;base64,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" alt="PEAKIT logo"></div>
-  <h1>Hill food, delivered fast.</h1>
-  <p>Veg and non-veg meals, momos, sweets and more from Berinag kitchens, brought to your door while it is still hot.</p>
-  <a class="btn" href="#order">Order now</a>
-  <span class="tag">Open daily, 10 am to 9 pm. Flat ₹30 delivery.</span>
-</div></div>
-
-<section id="order"><div class="wrap">
-  <h2>Pick your food</h2>
-  <p class="sub">Add items, enter your address, and place your order.</p>
-  <div class="mode" role="group" aria-label="Food type">
-    <button type="button" id="mveg" class="on" aria-pressed="true"><i class="dot dv"></i>Veg</button>
-    <button type="button" id="mnon" aria-pressed="false"><i class="dot dn"></i>Non-veg</button>
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="layout">
-    <div id="menu"></div>
-    <aside class="cartbox" id="cart">
-      <h3>Your order</h3>
-      <div id="lines"></div>
-      <label for="name">Your name</label>
-      <input id="name" autocomplete="name" placeholder="Full name">
-      <label for="phone">Phone number</label>
-      <input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number">
-      <label for="addr">Delivery address in Berinag</label>
-      <textarea id="addr" rows="2" placeholder="House no., street, nearby landmark"></textarea>
-      <label for="pay">Payment</label>
-      <select id="pay"><option value="cod">Cash on delivery</option><option value="upi">UPI, pay now with QR</option></select>
-      <div class="upi" id="upi" hidden>Scan to pay <b id="upiamt"></b> to ADITYA KUMAR<svg role="img" aria-label="UPI QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><g fill="#000"><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="29" y="2" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="31" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="23" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="26" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="32" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="34" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="29" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="31" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="26" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="29" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="26" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="33" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="25" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="29" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="31" y="12" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="31" y="15" width="1" height="1"/><rect x="32" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="25" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="30" y="16" width="1" height="1"/><rect x="31" y="16" width="1" height="1"/><rect x="32" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="33" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="34" y="18" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="25" y="20" width="1" height="1"/><rect x="28" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="31" y="21" width="1" height="1"/><rect x="34" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="2" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="32" y="23" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="7" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="31" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="5" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="34" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="3" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="23" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="34" y="26" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="33" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="33" y="28" width="1" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="22" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="31" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="10" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="34" y="30" width="1" height="1"/><rect x="2" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="6" y="31" width="1" height="1"/><rect x="8" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="19" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="31" y="31" width="1" height="1"/><rect x="2" y="32" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="5" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="15" y="32" width="1" height="1"/><rect x="17" y="32" width="1" height="1"/><rect x="22" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="14" y="33" width="1" height="1"/><rect x="15" y="33" width="1" height="1"/><rect x="17" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="19" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="22" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="31" y="33" width="1" height="1"/><rect x="2" y="34" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="5" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="7" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="10" y="34" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="14" y="34" width="1" height="1"/><rect x="19" y="34" width="1" height="1"/><rect x="23" y="34" width="1" height="1"/><rect x="25" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="27" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="29" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/></g></svg><a class="btn" id="upilink" href="#">Pay with UPI app</a><p style="margin-top:8px">After paying, share your payment screenshot with us on WhatsApp.</p></div>
-      <div class="row" style="margin-top:12px"><span>Items total</span><span id="sub">₹0</span></div>
-      <div class="row"><span>Delivery fee</span><span id="fee">₹0</span></div>
-      <div class="row total"><span>Total</span><span id="grand">₹0</span></div>
-      <div class="err" id="err" role="alert"></div>
-      <button class="btn wb" id="web">Place order on website</button>
-      <button class="btn wa" id="send">Send order on WhatsApp</button>
-    </aside>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>How it works</h2>
-  <div class="steps" style="margin-top:12px">
-    <div class="step"><b>Pick your food</b>Choose veg or non-veg, from breakfast to desserts.</div>
-    <div class="step"><b>Add your address</b>Tell us where in Berinag to deliver.</div>
-    <div class="step"><b>Get it at your door</b>We confirm your order and bring it hot.</div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="fee">Delivery is a flat ₹30 on every order in Berinag. No hidden charges.</div>
-</div></section>
-
-<section id="joinus"><div class="wrap">
-  <h2>Join PEAKIT</h2>
-  <p class="sub">Grow with your town's own delivery service.</p>
-  <div class="joins">
-    <div class="jcard"><b>Become a delivery partner</b><p>Have a bike, scooter or cycle? Earn by delivering food around Berinag.</p><button class="btn" data-open="dlgD">Join us</button></div>
-    <div class="jcard"><b>List your restaurant or hotel</b><p>Have a shop or hotel in Berinag? Sell your food to more customers through PEAKIT.</p><button class="btn" data-open="dlgR">Join us</button></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Questions</h2>
-  <details><summary>How do I pay?</summary><p>Pay cash on delivery, or pay now by UPI using the QR in the order form.</p></details>
-  <details><summary>What is the minimum order?</summary><p>The minimum order is ₹100 for items, before the delivery fee.</p></details>
-  <details><summary>How long does delivery take?</summary><p>Usually about 30 minutes. It can take longer in rain or heavy traffic. We take orders from 10 am to 9 pm.</p></details>
-  <details><summary>Do you deliver everywhere in Berinag?</summary><p>Yes, for a flat ₹30. If you are on the edge of town, call or WhatsApp us on 8126474629 first.</p></details>
-</div></section>
-
-<footer><div class="wrap">
-  <p><b>PEAKIT</b> · Berinag, Uttarakhand</p>
-  <p style="margin-top:6px">Open daily, 10 am to 9 pm</p>
-  <p style="margin-top:6px">Call or WhatsApp: <a href="tel:+918126474629">8126474629</a></p>
-</div></footer>
-
-<a class="fab" href="#cart"><span id="fabn">View cart</span><span id="fabt">₹0</span></a>
-<div class="toast" id="toast" role="status"></div>
-
-<dialog id="dlgD"><form class="dbody" data-kind="Delivery partner application">
-  <button type="button" class="x" data-close aria-label="Close">✕</button>
-  <h3>Become a delivery partner</h3>
-  <p class="note">Fill this in and we will call you to meet in person.</p>
-  <label>Full name<input name="Full name" required autocomplete="name"></label>
-  <label>Phone number<input name="Phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></label>
-  <label>Your area or village<input name="Area" required></label>
-  <label>Vehicle<select name="Vehicle"><option>Bike</option><option>Scooter</option><option>Cycle</option><option>No vehicle</option></select></label>
-  <label>Driving licence<select name="Driving licence"><option>Yes</option><option>No</option><option>Applying</option></select></label>
-  <label>Anything else (optional)<textarea name="Notes" rows="2"></textarea></label>
-  <div class="err" role="alert"></div>
-  <button class="btn wb" type="submit">Send application</button>
-</form></dialog>
-
-<dialog id="dlgR"><form class="dbody" data-kind="Restaurant or hotel application">
-  <button type="button" class="x" data-close aria-label="Close">✕</button>
-  <h3>List your restaurant or hotel</h3>
-  <p class="note">We visit every restaurant and hotel in person before approval. Home kitchens are not accepted.</p>
-  <label>Owner name<input name="Owner name" required autocomplete="name"></label>
-  <label>Phone number<input name="Phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></label>
-  <label>Restaurant or hotel name<input name="Business name" required></label>
-  <label>Type<select name="Type"><option>Restaurant</option><option>Hotel</option><option>Dhaba</option><option>Sweet shop</option><option>Cafe</option><option>Other</option></select></label>
-  <label>Shop address in Berinag<textarea name="Address" rows="2" required></textarea></label>
-  <label>FSSAI licence number (optional)<input name="FSSAI"></label>
-  <label class="ck"><input type="checkbox" name="Has shop or premises" value="Yes" required>My food business runs from a shop or hotel, not from home.</label>
-  <div class="err" role="alert"></div>
-  <button class="btn wb" type="submit">Send application</button>
-</form></dialog>
-
-<script>
-const CFG={
-  PHONE:"918126474629", MIN:100, FEE:30,
-  // To get website orders by email: make a free key at web3forms.com and paste it here.
-  KEY:"",
-  // Google Sheet log: paste your Apps Script Web app URL and your secret word.
-  SHEET:"https://script.google.com/macros/s/AKfycbxBp13VJV43T9DO1hXA82Rx0WKPuFSdCJnc5thE6ZoGkC3nkUVBpShsu5otSq2aA5Za2A/exec", TOKEN:"Shailugavethisidea",
-  UPI:"upi://pay?pa=8126474629@kotakbank&pn=ADITYA%20KUMAR&cu=INR"
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeakIt — Berinag Food Delivery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B4D3E',
+        'on-brand-green': '#FFFFFF',
+        'brand-orange': '#F4A261',
+        'on-brand-orange': '#2F1400',
+        'brand-orange-soft': '#FFEDE3',
+        'on-brand-orange-soft': '#4E2600',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'light-primary': '#1B4D3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BAEED9',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#8E4E14',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC4',
+        'light-on-secondary-container': '#2F1400',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD5',
+        'light-on-tertiary-container': '#34100B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#BAEED9',
+        'dark-secondary': '#FFB780',
+        'dark-on-secondary': '#4E2600',
+        'dark-secondary-container': '#6F3800',
+        'dark-on-secondary-container': '#FFDCC4',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#693A33',
+        'dark-on-tertiary-container': '#FFDAD5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
 };
-const VEG={
- "Breakfast":[
-  ["b1","Aloo Paratha with Curd",80,"Fresh, with butter and pickle"],
-  ["b2","Veg Club Sandwich",90,"Toasted with veggies and cheese"],
-  ["b3","Pahadi Chai & Samosa (2 pcs)",60,"Crispy samosas with spiced tea"],
-  ["b4","Puri Sabzi",100,"4 fluffy puris with potato curry"]],
- "Lunch":[
-  ["l1","Aloo Gutuk & Puri Thali",150,"Kumaoni meal with bhang chutney"],
-  ["l2","Special Veg Thali",180,"2 sabzi, dal, rice, 4 chapatis, salad, raita"],
-  ["l3","Butter Tawa Roti (per pc)",15,"Whole wheat roti with butter"],
-  ["l4","Dal Tadka with Jeera Rice",140,"Ghee-tempered dal, cumin rice"]],
- "Dinner":[
-  ["d1","Paneer Butter Masala Combo",220,"Rich gravy with 3 butter naan or rice"],
-  ["d2","Mix Veg Curry with 4 Chapatis",160,"Seasonal vegetables in local spices"],
-  ["d3","Pahadi Bhatt Ki Churkani Thali",170,"Black soybean curry with rice"],
-  ["d4","Plain Tawa Chapati (per pc)",12,"Soft wheat chapati"]],
- "Fast Food":[
-  ["f1","Veg Steam Momos (10 pcs)",100,"With spicy red chutney"],
-  ["f2","Fried Cheese Momos (10 pcs)",140,"Crispy and cheese-filled"],
-  ["f3","Veg Chowmein",110,"Street-style wok-tossed noodles"],
-  ["f4","Crispy Veg Burger",80,"Patty with lettuce and mayo"]],
- "Sweets":[
-  ["s1","Berinag Bal Mithai (250g)",180,"Roasted khoya with sugar balls"],
-  ["s2","Singodi (pack of 4)",140,"Khoya wrapped in malu leaf"],
-  ["s3","Hot Gulab Jamun (2 pcs)",60,"Soft, in cardamom syrup"]],
- "Desserts":[
-  ["x1","Saffron Kheer",90,"Rice pudding with almonds and pistachios"],
-  ["x2","Vanilla Ice Cream Sundae",100,"Two scoops with chocolate sauce"],
-  ["x3","Gajar Ka Halwa",120,"Warm carrot halwa in pure ghee"]]
-};
-const NON={
- "Breakfast":[
-  ["n1","Egg Bhurji with Pav",70,"Spiced scrambled eggs, 2 buttered pav"],
-  ["n2","Chicken Keema Paratha",120,"Stuffed paratha with curd and pickle"],
-  ["n3","Egg Omelette Sandwich",80,"Masala omelette in toasted bread"],
-  ["n4","Chicken Sandwich",110,"Grilled chicken, veggies and cheese"]],
- "Lunch":[
-  ["n5","Chicken Curry Rice Plate",170,"Home-style chicken curry, rice, salad"],
-  ["n6","Chicken Thali",220,"Chicken curry, dal, rice, 4 chapatis, salad"],
-  ["n7","Egg Curry with Rice",130,"Spiced egg curry with steamed rice"],
-  ["n8","Chicken Biryani",180,"Fragrant rice with chicken and raita"]],
- "Dinner":[
-  ["n9","Butter Chicken Combo",280,"Creamy butter chicken with 3 naan or rice"],
-  ["n10","Chicken Masala with 4 Chapatis",220,"Thick masala gravy, fresh chapatis"],
-  ["n11","Chicken Kadhai with Rice",230,"Kadhai-style chicken with steamed rice"],
-  ["n12","Egg Curry with 4 Chapatis",150,"Egg curry with fresh chapatis"]],
- "Fast Food":[
-  ["n13","Chicken Steam Momos (10 pcs)",120,"With spicy red chutney"],
-  ["n14","Chicken Fried Momos (10 pcs)",150,"Crispy fried chicken momos"],
-  ["n15","Chicken Chowmein",130,"Street-style wok-tossed noodles"],
-  ["n16","Chicken Fried Rice",130,"Wok-tossed rice with chicken and veggies"],
-  ["n17","Chicken Burger",100,"Crispy chicken patty, lettuce and mayo"],
-  ["n18","Chicken Roll",90,"Chicken tikka wrapped in a rumali roti"]],
- "Sweets":VEG["Sweets"], "Desserts":VEG["Desserts"]
-};
-const $=id=>document.getElementById(id);
-const all={};
-[VEG,NON].forEach(M=>Object.values(M).flat().forEach(i=>all[i[0]]={id:i[0],name:i[1],price:i[2],desc:i[3],non:i[0][0]==="n"}));
-let mode="veg", cat="Breakfast", cart={};
-const cur=()=>mode==="veg"?VEG:NON;
-
-function isOpen(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"numeric",hourCycle:"h23"}).format(new Date());const h=parseInt(p,10);return h>=10&&h<21}
-function shut(){document.body.classList.toggle("shut",!isOpen())}
-function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3200)}
-
-function tabs(){
-  $("tabs").innerHTML=Object.keys(cur()).map(c=>`<button class="tab ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-}
-function menu(){
-  $("menu").innerHTML=cur()[cat].map(m=>{
-    const i=all[m[0]], n=cart[i.id]||0;
-    const ctl=n?`<div class="qty"><button data-d="-1" data-i="${i.id}" aria-label="Remove one">−</button><span>${n}</span><button data-d="1" data-i="${i.id}" aria-label="Add one">+</button></div>`
-               :`<button class="add" data-d="1" data-i="${i.id}">Add</button>`;
-    return `<div class="item"><div><h4><i class="dot ${i.non?"dn":"dv"}"></i>${i.name}</h4><p>${i.desc}</p><div class="price">₹${i.price}</div></div>${ctl}</div>`;
-  }).join("");
-}
-function totals(){
-  const sub=Object.entries(cart).reduce((s,[id,n])=>s+all[id].price*n,0);
-  const fee=sub>0?CFG.FEE:0;
-  return {sub,fee,grand:sub+fee};
-}
-function render(){
-  const t=totals(), ids=Object.keys(cart);
-  $("lines").innerHTML=ids.length?ids.map(id=>`<div class="row"><span>${cart[id]} × ${all[id].name}</span><span>₹${all[id].price*cart[id]}</span></div>`).join(""):`<p class="empty">Your cart is empty. Add something tasty.</p>`;
-  $("sub").textContent="₹"+t.sub; $("fee").textContent="₹"+t.fee; $("grand").textContent="₹"+t.grand;
-  const count=Object.values(cart).reduce((a,b)=>a+b,0);
-  $("fabn").textContent=count?`View cart (${count})`:"View cart"; $("fabt").textContent="₹"+t.grand;
-  menu();
-  $("upi").hidden=$("pay").value!=="upi";
-  $("upiamt").textContent="₹"+t.grand;
-  $("upilink").href=CFG.UPI+"&am="+t.grand+"&tn=PEAKIT%20order";
-}
-function setMode(m){
-  mode=m; if(!cur()[cat])cat="Breakfast";
-  $("mveg").classList.toggle("on",m==="veg");$("mnon").classList.toggle("on",m==="non");
-  $("mveg").setAttribute("aria-pressed",m==="veg");$("mnon").setAttribute("aria-pressed",m==="non");
-  tabs();menu();
-}
-$("mveg").onclick=()=>setMode("veg");
-$("mnon").onclick=()=>setMode("non");
-$("tabs").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;tabs();menu()}};
-$("menu").onclick=e=>{
-  const id=e.target.dataset.i; if(!id)return;
-  cart[id]=(cart[id]||0)+Number(e.target.dataset.d);
-  if(cart[id]<=0)delete cart[id];
-  render();
-};
-$("pay").onchange=render;
-
-async function web(subject,fields){
-  try{
-    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CFG.KEY,subject,from_name:"PEAKIT website",...fields})});
-    const j=await r.json();return j.success;
-  }catch(e){return false}
-}
-async function logSheet(o,src){
-  if(!CFG.SHEET)return false;
-  try{await fetch(CFG.SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:CFG.TOKEN,name:o.name,phone:o.ph,address:o.addr+", Berinag",items:o.items,total:o.total,payment:o.pay,source:src})});return true}catch(e){return false}
-}
-const wa=text=>window.open(`https://wa.me/${CFG.PHONE}?text=${encodeURIComponent(text)}`,"_blank");
-
-function checkOrder(){
-  const t=totals(), name=$("name").value.trim(), ph=$("phone").value.trim(), ad=$("addr").value.trim(), err=$("err");
-  err.textContent="";
-  if(!isOpen()){err.textContent="CLOSED FOR NOW. Orders open 10 am to 9 pm.";return null}
-  if(!t.sub){err.textContent="Add at least one item to your order.";return null}
-  if(t.sub<CFG.MIN){err.textContent=`Minimum order is ₹${CFG.MIN} for items.`;return null}
-  if(!name){err.textContent="Enter your name.";return null}
-  if(!/^[6-9]\d{9}$/.test(ph)){err.textContent="Enter a valid 10-digit mobile number.";return null}
-  if(!ad){err.textContent="Enter your delivery address.";return null}
-  const lines=Object.keys(cart).map(id=>`• ${cart[id]} x ${all[id].name} = ₹${all[id].price*cart[id]}`).join("\n");
-  const pay=$("pay").value==="upi"?"UPI (screenshot to follow)":"Cash on delivery";
-  const text=`*New PEAKIT order*\n\n${lines}\n\nItems: ₹${t.sub}\nDelivery: ₹${t.fee}\n*Total: ₹${t.grand}*\nPayment: ${pay}\n\nName: ${name}\nPhone: ${ph}\nAddress: ${ad}, Berinag`;
-  return {name,ph,text,addr:ad,items:Object.keys(cart).map(id=>`${cart[id]} x ${all[id].name}`).join("; "),total:t.grand,pay};
-}
-$("send").onclick=()=>{
-  const o=checkOrder(); if(!o)return;
-  wa(o.text); logSheet(o,"WhatsApp tapped"); toast("Opening WhatsApp. Press send to place your order.");
-};
-$("web").onclick=async()=>{
-  const o=checkOrder(); if(!o)return;
-  if(!CFG.KEY&&!CFG.SHEET){$("err").textContent="Website orders are not switched on yet. Please send your order on WhatsApp.";return}
-  const b=$("web"); b.disabled=true; b.textContent="Placing order...";
-  const jobs=[];
-  if(CFG.KEY)jobs.push(web("New PEAKIT order",{name:o.name,phone:o.ph,message:o.text.replace(/\*/g,"")}));
-  if(CFG.SHEET)jobs.push(logSheet(o,"Website"));
-  const ok=(await Promise.all(jobs)).some(Boolean);
-  b.disabled=false; b.textContent="Place order on website";
-  if(ok){cart={};render();toast("Order placed! We will call you to confirm.")}
-  else $("err").textContent="Could not place the order. Please try again or use WhatsApp.";
-};
-
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>$(b.dataset.open).showModal());
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-document.querySelectorAll("dialog form").forEach(f=>f.onsubmit=async e=>{
-  e.preventDefault();
-  const d=new FormData(f), err=f.querySelector(".err"), ph=String(d.get("Phone")).trim();
-  err.textContent="";
-  if(!/^[6-9]\d{9}$/.test(ph)){err.textContent="Enter a valid 10-digit mobile number.";return}
-  const text=`New ${f.dataset.kind}\n`+[...d.entries()].map(([k,v])=>`${k}: ${String(v).trim()}`).join("\n");
-  if(!CFG.KEY){wa(text);f.closest("dialog").close();f.reset();toast("Opening WhatsApp. Press send to apply.");return}
-  const b=f.querySelector("[type=submit]"); b.disabled=true;
-  const ok=await web(f.dataset.kind,{name:String(d.get(f.elements[1].name)),phone:ph,message:text});
-  b.disabled=false;
-  if(ok){f.closest("dialog").close();f.reset();toast("Thanks! We will call you soon.")}
-  else err.textContent="Could not send right now. Please WhatsApp us on 8126474629.";
-});
-
-shut();setInterval(shut,60000);tabs();render();
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-</body>
-</html>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="peakit-logo.svg" alt="PeakIt logo" class="h-8 w-auto object-contain">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm">Berinag</span>
+          </span>
+        </div>
+
+        <a href="join.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-brand-orange text-on-brand-orange font-headline text-label-md hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">handshake</span>
+          <span data-design-text-token="label-md">Join peakit</span>
+        </a>
+      </div>
+
+      <!-- Berinag Delivery Info + Veg/Non-Veg Toggle -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Berinag delivery ₹25 • Min ₹100
+        </p>
+
+        <!-- Veg / Non-Veg Filter Switch -->
+        <div class="inline-flex items-center rounded-full bg-light-surface-container p-0.5 border border-light-outline-variant" role="group" aria-label="Dietary filter">
+          <button type="button" id="filter-all" onclick="setDietFilter(&#39;all&#39;)" class="px-gutter-sm py-1 rounded-full bg-brand-green text-on-brand-green font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" id="filter-veg" onclick="setDietFilter(&#39;veg&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Veg</span>
+          </button>
+          <button type="button" id="filter-nonveg" onclick="setDietFilter(&#39;nonveg&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Non-Veg</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Hero Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-light-outline-variant">
+        <img src="images/image_1.jpg" alt="Freshly cooked aloo paratha, chai, and samosas in Berinag" class="w-full h-40 object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/50 to-transparent flex flex-col justify-end p-gutter-lg">
+          <h1 class="font-headline text-headline-md text-on-brand-green text-balance" data-design-text-token="headline-md">
+            Hot Meals Across Berinag
+          </h1>
+          <p class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">
+            Local kitchens, mithai shops &amp; fast food at your doorstep
+          </p>
+        </div>
+      </section>
+
+      <!-- 6 Section Category Tabs -->
+      <nav aria-label="Food categories" class="sticky top-24 z-20 -mx-gutter-lg px-gutter-lg py-gutter-sm bg-light-surface border-b border-light-outline-variant">
+        <div role="tablist" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+          <button role="tab" aria-selected="true" onclick="selectCategory(&#39;breakfast&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Breakfast</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;lunch&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Lunch</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;dinner&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Dinner</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;fastfood&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Fast Food</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;dessert&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Dessert</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;sweets&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Sweets</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Menu Sections Container (Populated & Managed cleanly) -->
+      <div id="menu-container" class="flex flex-col gap-gutter-xl"></div>
+
+      <!-- Join PeakIt Banner at Bottom of Menu -->
+      <section class="rounded-lg bg-brand-orange-soft border border-brand-orange p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-on-brand-orange-soft" data-design-text-token="headline-sm">
+              Own a Kitchen or Bike in Berinag?
+            </h2>
+            <p class="font-body text-body-md text-on-brand-orange-soft text-pretty" data-design-text-token="body-md">
+              Register your restaurant or become a PeakIt delivery partner in minutes.
+            </p>
+          </div>
+          <span class="material-symbols-outlined text-headline-lg text-on-brand-orange-soft shrink-0" aria-hidden="true">storefront</span>
+        </div>
+        <a href="join.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 transition duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Join peakit Now</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Order Summary Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between text-body-sm font-body text-light-on-surface-variant">
+        <span id="cart-summary-line" data-design-text-token="body-sm">0 items • Berinag Delivery ₹25</span>
+        <span id="cart-min-badge" class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">Min order ₹100</span>
+      </div>
+      <button id="place-order-btn" type="button" disabled onclick="placeOrder()" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between">
+        <span id="order-btn-label" data-design-text-token="label-lg">Add ₹100 to order</span>
+        <span id="order-btn-total" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₹0</span>
+      </button>
+    </footer>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/60 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[358px] bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-veg">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Placed!</h2>
+        </div>
+        <p id="order-modal-text" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Your order is confirmed for delivery in Berinag (includes ₹25 shipping).
+        </p>
+        <button type="button" onclick="closeOrderModal()" class="w-full min-h-[44px] rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="cbd3510cf7b6e42f===../../images/fast_food_momos.jpg|||059497f73716bed1===../../images/sweets_baal_mithai.jpg">
+    const DELIVERY_FEE = 25;
+    const MIN_ORDER = 100;
+
+    const MENU_SECTIONS = [
+      {
+        id: 'breakfast',
+        title: 'Breakfast',
+        subtitle: 'Morning tawa parathas, chai & light bites',
+        items: [
+          { id: 'aloo-paratha-dahi', name: 'Aloo Paratha + Dahi', desc: '2 hot stuffed parathas with fresh curd', price: 70, veg: true },
+          { id: 'b-maggie', name: 'Masala Maggie', desc: 'Hot hill-style masala noodles', price: 45, veg: true },
+          { id: 'chai-2-samosa', name: 'Chai + 2 Samosa', desc: 'Steaming masala tea with 2 crispy samosas', price: 45, veg: true },
+          { id: 'aloo-puri', name: 'Aloo Puri', desc: '4 fluffy puris with spiced potato curry', price: 60, veg: true },
+          { id: 'puri-sabzi', name: 'Puri Sabzi', desc: 'Fresh puris served with seasonal bhaji', price: 60, veg: true },
+          { id: 'bread-omelette', name: 'Bread Omelette', desc: '2-egg masala omelette with toasted bread', price: 60, veg: false }
+        ]
+      },
+      {
+        id: 'lunch',
+        title: 'Lunch',
+        subtitle: 'Hearty thalis, rice bowls & Kumaoni staples',
+        items: [
+          { id: 'daal-chawal', name: 'Daal Chawal', desc: 'Steamed pahadi rice with yellow tadka daal', price: 90, veg: true },
+          { id: 'chicken-rice', name: 'Chicken Rice', desc: 'Homestyle chicken curry with steamed rice', price: 150, veg: false },
+          { id: 'mutton-rice', name: 'Mutton Rice', desc: 'Slow-cooked pahadi mutton curry with rice', price: 210, veg: false },
+          { id: 'l-tawa-roti', name: 'Tawa Roti', desc: 'Fresh whole-wheat flatbread (per piece)', price: 12, veg: true },
+          { id: 'aloo-ke-gutke', name: 'Aloo Ke Gutke', desc: 'Kumaoni spiced roasted baby potatoes', price: 70, veg: true },
+          { id: 'daal-fry', name: 'Daal Fry', desc: 'Tempered arhar daal with jeera & garlic', price: 80, veg: true },
+          { id: 'rajma-chawal', name: 'Rajma Chawal', desc: 'Pahadi rajma cooked thick with steamed rice', price: 100, veg: true }
+        ]
+      },
+      {
+        id: 'dinner',
+        title: 'Dinner',
+        subtitle: 'Fresh rotis, rich curries & warm evening meals',
+        items: [
+          { id: 'd-tawa-roti', name: 'Tawa Roti', desc: 'Soft whole-wheat tawa roti (per piece)', price: 12, veg: true },
+          { id: 'chicken-curry', name: 'Chicken Curry', desc: 'Full plate local-style spiced chicken', price: 170, veg: false },
+          { id: 'mutton-curry', name: 'Mutton Curry', desc: 'Tender bone-in mutton slow-cooked in gravy', price: 230, veg: false },
+          { id: 'mix-sabzi', name: 'Seasonal Sabzi', desc: 'Fresh homestyle vegetable curry', price: 90, veg: true },
+          { id: 'paneer-masala', name: 'Paneer Butter Masala', desc: 'Creamy tomato-cashew paneer gravy', price: 150, veg: true },
+          { id: 'egg-curry', name: 'Egg Curry (2 Eggs)', desc: 'Boiled eggs simmered in onion-tomato masala', price: 120, veg: false }
+        ]
+      },
+      {
+        id: 'fastfood',
+        title: 'Fast Food',
+        subtitle: 'Steaming momos, chowmein & evening snacks',
+        banner: 'https://lh3.googleusercontent.com/aida/ALJJyrAS1yFdT8cW2PLxd3HRt_6XwTA9qyppSVtWtVzzawRE5Zc7QBA1oZtc1cP-8jpMSgte4FVq6UGqMFIzq80g__eZxzhc78uo_VmavRXPjHWP2HVwvPgyyNzYuDdUKCsmUl1n4OjDZL_VppAiRReWHAEIJ56SJTOzp-hy9gVYNvU0h089VTiD_p3burZNVaijIaNPcnu_RP9EaXKvYKytZhNiqiyN0TjcrPTxtJhhKMAgeXZpIIDHrktBVA',
+        bannerAlt: 'Steaming Himalayan momos with red chutney and chowmein',
+        items: [
+          { id: 'veg-momos', name: 'Veg Momos (8 pcs)', desc: 'Steamed cabbage-paneer momos with red chutney', price: 60, veg: true },
+          { id: 'chicken-momos', name: 'Chicken Momos (8 pcs)', desc: 'Juicy minced chicken momos with spicy dip', price: 90, veg: false },
+          { id: 'chowmein', name: 'Veg Chowmein', desc: 'Wok-tossed noodles with crisp vegetables', price: 80, veg: true },
+          { id: 'ff-maggie', name: 'Cheese Masala Maggie', desc: 'Classic mountain maggie topped with cheese', price: 55, veg: true },
+          { id: 'samosa-plate', name: 'Samosa (2 pcs)', desc: 'Crispy potato-pea samosas with tamarind chutney', price: 30, veg: true },
+          { id: 'tea-cup', name: 'Masala Tea', desc: 'Freshly brewed ginger-cardamom chai', price: 20, veg: true },
+          { id: 'hotdog', name: 'Chicken Hotdog', desc: 'Grilled sausage roll with mustard & mayo', price: 70, veg: false }
+        ]
+      },
+      {
+        id: 'dessert',
+        title: 'Dessert',
+        subtitle: 'Kheer, custom pound cakes & chilled ice creams',
+        items: [
+          { id: 'kheer', name: 'Rice Kheer', desc: 'Slow-simmered milk pudding with dry fruits', price: 60, veg: true },
+          { id: 'pastry', name: 'Chocolate Pastry', desc: 'Fresh bakery truffle pastry slice', price: 55, veg: true },
+          { id: 'custom-cake', name: 'Celebration Cake', desc: 'Enter exact pound weight below (₹350 / pound)', price: 350, veg: true, isCake: true },
+          { id: 'vanilla-icecream', name: 'Vanilla Ice Cream', desc: 'Double scoop creamy vanilla', price: 45, veg: true },
+          { id: 'chocolate-icecream', name: 'Chocolate Ice Cream', desc: 'Rich dark chocolate double scoop', price: 55, veg: true },
+          { id: 'butterscotch-icecream', name: 'Butterscotch Ice Cream', desc: 'Crunchy praline butterscotch scoop', price: 55, veg: true },
+          { id: 'strawberry-icecream', name: 'Strawberry Ice Cream', desc: 'Sweet berry-swirl ice cream scoop', price: 50, veg: true }
+        ]
+      },
+      {
+        id: 'sweets',
+        title: 'Sweets',
+        subtitle: 'Authentic Kumaoni mithai & festive classics',
+        banner: 'https://lh3.googleusercontent.com/aida/ALJJyrDTh-MHlBP7Qq6j8__1x_YQO5mTNF-FG7L8HO_MxnmI_nmTtGky9vkr6Addh9TgIn88aeFQb3H86Gsr-06velJS62yHLx5Ul6nCh9P1ND_zcONJZL5muv7TgVWLwPie1bUofYj9C_YLE-5J-OW1LsMYmTq8fX9Kv5pWidMMAAhfQYQeFP75FwAl-EfxJ4V7dUKqUmjxkbFCrUyq9mVEvEQEJqDmN1dxtkZ_zk6vy_4cQ-fq89Pak7D7dyx0lA',
+        bannerAlt: 'Traditional Kumaoni Baal Mithai, Singodi, and Gulab Jamun',
+        items: [
+          { id: 'baal-mithai', name: 'Baal Mithai (250g)', desc: 'Berinag favorite roasted khoya & sugar balls', price: 140, veg: true },
+          { id: 'singodi', name: 'Singodi (250g)', desc: 'Aromatic khoya wrapped in fresh maloo leaf', price: 130, veg: true },
+          { id: 'badam-katli', name: 'Badam Katli (250g)', desc: 'Rich almond fudge diamond slices', price: 220, veg: true },
+          { id: 'kaju-katli', name: 'Kaju Katli (250g)', desc: 'Classic silver-leaf cashew fudge', price: 240, veg: true },
+          { id: 'rasgulla', name: 'Rasgulla (2 pcs)', desc: 'Soft spongy chhena balls in light syrup', price: 50, veg: true },
+          { id: 'gulab-jamun', name: 'Gulab Jamun (2 pcs)', desc: 'Warm khoya dumplings in cardamom syrup', price: 50, veg: true },
+          { id: 'chocolate-mithai', name: 'Chocolate Mithai (250g)', desc: 'Smooth cocoa-khoya barfi squares', price: 150, veg: true }
+        ]
+      }
+    ];
+
+    let activeCategory = 'breakfast';
+    let dietFilter = 'all';
+    const cart = {}; // id -> { name, unitPrice, qty, note }
+    let cakePounds = 1;
+
+    function setDietFilter(mode) {
+      dietFilter = mode;
+      ['all', 'veg', 'nonveg'].forEach((key) => {
+        const btn = document.getElementById('filter-' + key);
+        if (key === mode) {
+          btn.className = 'px-gutter-sm py-1 rounded-full bg-brand-green text-on-brand-green font-label text-label-sm transition duration-state-change ease-state-change';
+        } else {
+          btn.className = 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change';
+        }
+      });
+      renderMenu();
+    }
+
+    function selectCategory(catId, btnEl) {
+      activeCategory = catId;
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.className = 'cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change';
+      });
+      btnEl.setAttribute('aria-selected', 'true');
+      btnEl.className = 'cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change';
+      renderMenu();
+    }
+
+    function updateCakePounds(val) {
+      const parsed = parseFloat(val);
+      cakePounds = (!isNaN(parsed) && parsed > 0) ? parsed : 1;
+      const preview = document.getElementById('cake-price-preview');
+      if (preview) {
+        preview.textContent = '₹' + Math.round(350 * cakePounds);
+      }
+      if (cart['custom-cake']) {
+        cart['custom-cake'].unitPrice = Math.round(350 * cakePounds);
+        cart['custom-cake'].name = 'Celebration Cake (' + cakePounds + ' pound)';
+        updateCartUI();
+      }
+    }
+
+    function addToCart(itemId) {
+      let found = null;
+      for (const sec of MENU_SECTIONS) {
+        const match = sec.items.find((i) => i.id === itemId);
+        if (match) { found = match; break; }
+      }
+      if (!found) return;
+
+      if (found.isCake) {
+        const price = Math.round(found.price * cakePounds);
+        cart[itemId] = {
+          name: 'Celebration Cake (' + cakePounds + ' pound)',
+          unitPrice: price,
+          qty: (cart[itemId] ? cart[itemId].qty + 1 : 1)
+        };
+      } else {
+        if (!cart[itemId]) {
+          cart[itemId] = { name: found.name, unitPrice: found.price, qty: 1 };
+        } else {
+          cart[itemId].qty += 1;
+        }
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function changeQty(itemId, delta) {
+      if (!cart[itemId]) return;
+      cart[itemId].qty += delta;
+      if (cart[itemId].qty <= 0) {
+        delete cart[itemId];
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0;
+      let subtotal = 0;
+      Object.values(cart).forEach((entry) => {
+        count += entry.qty;
+        subtotal += entry.unitPrice * entry.qty;
+      });
+
+      const summaryEl = document.getElementById('cart-summary-line');
+      const minBadgeEl = document.getElementById('cart-min-badge');
+      const btnEl = document.getElementById('place-order-btn');
+      const btnLabelEl = document.getElementById('order-btn-label');
+      const btnTotalEl = document.getElementById('order-btn-total');
+
+      summaryEl.textContent = count + (count === 1 ? ' item' : ' items') + ' • Berinag Delivery ₹' + DELIVERY_FEE;
+
+      if (subtotal === 0) {
+        minBadgeEl.textContent = 'Min order ₹' + MIN_ORDER;
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-[46px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Add ₹' + MIN_ORDER + ' to order';
+        btnTotalEl.textContent = '₹0';
+      } else if (subtotal < MIN_ORDER) {
+        const remaining = MIN_ORDER - subtotal;
+        minBadgeEl.textContent = 'Add ₹' + remaining + ' more';
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-[46px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Add ₹' + remaining + ' more (Min ₹100)';
+        btnTotalEl.textContent = '₹' + (subtotal + DELIVERY_FEE);
+      } else {
+        const grandTotal = subtotal + DELIVERY_FEE;
+        minBadgeEl.textContent = 'Min ₹100 met';
+        btnEl.disabled = false;
+        btnEl.className = 'w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change flex items-center justify-between';
+        btnLabelEl.textContent = 'Proceed to Checkout';
+        btnTotalEl.textContent = '₹' + grandTotal;
+      }
+    }
+
+    function placeOrder() {
+      let subtotal = 0;
+      Object.values(cart).forEach((e) => { subtotal += e.unitPrice * e.qty; });
+      if (subtotal < MIN_ORDER) return;
+      try {
+        const items = Object.entries(cart).map(([id, entry]) => ({
+          id,
+          name: entry.name,
+          note: 'Berinag Kitchen',
+          price: entry.unitPrice,
+          qty: entry.qty,
+          veg: true
+        }));
+        sessionStorage.setItem('peakit_cart', JSON.stringify(items));
+      } catch (err) {}
+      window.location.href = 'checkout.html';
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').hidden = true;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      const sec = MENU_SECTIONS.find((s) => s.id === activeCategory);
+      if (!sec) return;
+
+      const filteredItems = sec.items.filter((item) => {
+        if (dietFilter === 'veg') return item.veg;
+        if (dietFilter === 'nonveg') return !item.veg;
+        return true;
+      });
+
+      let html = `
+        <section class="flex flex-col gap-gutter-md" aria-label="${sec.title}">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">${sec.title}</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${sec.subtitle}</p>
+          </div>
+      `;
+
+      if (sec.banner) {
+        html += `
+          <div class="rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="${sec.banner}" alt="${sec.bannerAlt}" class="w-full h-32 object-cover">
+          </div>
+        `;
+      }
+
+      if (filteredItems.length === 0) {
+        html += `
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No ${dietFilter === 'nonveg' ? 'non-veg' : 'veg'} items in ${sec.title}. Switch filter to view all dishes.</p>
+          </div>
+        `;
+      } else {
+        html += `<div class="grid grid-cols-1 gap-gutter-md">`;
+        filteredItems.forEach((item) => {
+          const inCart = cart[item.id];
+          const dotColor = item.veg ? 'border-veg text-veg' : 'border-non-veg text-non-veg';
+          const dotBg = item.veg ? 'bg-veg' : 'bg-non-veg';
+          const displayPrice = item.isCake ? Math.round(item.price * cakePounds) : item.price;
+
+          html += `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
+            >
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="mt-1 w-4 h-4 rounded-sm border ${dotColor} flex items-center justify-center shrink-0" aria-label="${item.veg ? 'Veg' : 'Non-Veg'}">
+                    <span class="w-2 h-2 rounded-full ${dotBg}"></span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.desc}</p>
+                  </div>
+                </div>
+                <span id="${item.isCake ? 'cake-price-preview' : ''}" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹${displayPrice}</span>
+              </div>
+          `;
+
+          if (item.isCake) {
+            html += `
+              <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low rounded-sm px-gutter-md py-gutter-sm border border-light-outline-variant">
+                <label for="cake-pound-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                  Cake Weight (pound):
+                </label>
+                <div class="flex items-center gap-gutter-xs">
+                  <input
+                    id="cake-pound-input"
+                    type="number"
+                    step="0.5"
+                    min="0.5"
+                    max="10"
+                    value="${cakePounds}"
+                    oninput="updateCakePounds(this.value)"
+                    class="w-20 min-h-[36px] px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface text-center focus:border-brand-green focus:ring-1 focus:ring-brand-green"
+                  >
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">pound</span>
+                </div>
+              </div>
+            `;
+          }
+
+          html += `
+              <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-surface-container">
+                <span class="font-label text-label-sm ${item.veg ? 'text-veg' : 'text-non-veg'}" data-design-text-token="label-sm">${item.veg ? 'Veg' : 'Non-Veg'}</span>
+                ${inCart ? `
+                  <div class="inline-flex items-center gap-gutter-sm rounded-full bg-brand-green text-on-brand-green px-gutter-sm py-1">
+                    <button type="button" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full flex items-center justify-center hover:opacity-80">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">${inCart.qty}</span>
+                    <button type="button" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full flex items-center justify-center hover:opacity-80">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                ` : `
+                  <button
+                    type="button"
+                    onclick="addToCart('${item.id}')"
+                    data-component-id="button-with-icon"
+                    data-component-type="button"
+                    data-component-variant="with-icon"
+                    class="inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md">Add</span>
+                  </button>
+                `}
+              </footer>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      html += `</section>`;
+      container.innerHTML = html;
+    }
+
+    renderMenu();
+    updateCartUI();
+  </script>
+
+
+</body></html>

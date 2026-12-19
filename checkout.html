@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeakIt — Cart &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B4D3E',
+        'on-brand-green': '#FFFFFF',
+        'brand-orange': '#F4A261',
+        'on-brand-orange': '#2F1400',
+        'brand-orange-soft': '#FFEDE3',
+        'on-brand-orange-soft': '#4E2600',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'light-primary': '#1B4D3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BAEED9',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#8E4E14',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC4',
+        'light-on-secondary-container': '#2F1400',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD5',
+        'light-on-tertiary-container': '#34100B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#BAEED9',
+        'dark-secondary': '#FFB780',
+        'dark-on-secondary': '#4E2600',
+        'dark-secondary-container': '#6F3800',
+        'dark-on-secondary-container': '#FFDCC4',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#693A33',
+        'dark-on-tertiary-container': '#FFDAD5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="index.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to PeakIt Menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Cart &amp; Checkout</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Berinag Region • ₹25 Shipping</span>
+        </div>
+      </div>
+      <img src="peakit-logo.svg" alt="PeakIt logo" class="h-7 w-auto object-contain">
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Minimum Order Alert (shown only when subtotal < ₹100) -->
+      <div id="min-order-alert" hidden class="rounded-md bg-brand-orange-soft border border-brand-orange p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-sm text-on-brand-orange-soft shrink-0" aria-hidden="true">info</span>
+        <p id="min-order-alert-text" class="font-body text-body-md text-on-brand-orange-soft" data-design-text-token="body-md">
+          Minimum order is ₹100 for Berinag delivery.
+        </p>
+      </div>
+
+      <!-- Your Items -->
+      <section aria-label="Your Order Items" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Your Order</h2>
+          <a href="index.html" class="font-label text-label-md text-brand-green hover:underline" data-design-text-token="label-md">
+            + Add more items
+          </a>
+        </div>
+        <div id="cart-items-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-surface-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Delivery Address Form (Berinag) -->
+      <section aria-label="Delivery Details" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm border-b border-light-surface-container pb-gutter-sm">
+          <span class="material-symbols-outlined text-headline-sm text-brand-green" aria-hidden="true">location_on</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Berinag Delivery Address</h2>
+        </div>
+
+        <form id="checkout-form" onsubmit="handleCheckout(event)" class="flex flex-col gap-gutter-md">
+          <label for="cust-name" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+            <input id="cust-name" type="text" required placeholder="Enter your name" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+          </label>
+
+          <label for="cust-phone" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+            <input id="cust-phone" type="tel" inputmode="numeric" required placeholder="10-digit mobile number" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+          </label>
+
+          <label for="cust-area" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Berinag Area / Village</span>
+            <select id="cust-area" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              <option value="Berinag Main Market">Berinag Main Market</option>
+              <option value="Chaukori Road">Chaukori Road</option>
+              <option value="Tripuradevi">Tripuradevi</option>
+              <option value="Raiagar">Raiagar</option>
+              <option value="Patal Bhuvaneshwar Road">Patal Bhuvaneshwar Road</option>
+              <option value="Kanda Road">Kanda Road</option>
+            </select>
+          </label>
+
+          <label for="cust-landmark" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">House / Shop Landmark</span>
+            <input id="cust-landmark" type="text" required placeholder="e.g. Near SBI Branch, 2nd floor" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+          </label>
+
+          <!-- Payment Method -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Payment Method</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-brand-green bg-light-primary-container/30 cursor-pointer">
+                <input type="radio" name="payment" value="Cash on Delivery" checked class="text-brand-green focus:ring-brand-green">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Cash on Delivery</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                <input type="radio" name="payment" value="UPI on Delivery" class="text-brand-green focus:ring-brand-green">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">UPI on Delivery</span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Bill Details Card -->
+      <section aria-label="Bill Summary" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-surface pb-gutter-xs border-b border-light-surface-container" data-design-text-token="headline-sm">
+          Bill Summary
+        </h2>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Item Subtotal</span>
+          <span id="bill-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Berinag Shipping Charge</span>
+          <span id="bill-shipping" class="font-mono text-mono-md text-brand-green tabular-nums" data-design-text-token="mono-md">₹25</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Grand Total</span>
+          <span id="bill-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹0</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Place Order Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+      <button id="checkout-submit-btn" type="submit" form="checkout-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change flex items-center justify-between">
+        <span id="checkout-btn-label" data-design-text-token="label-lg">Place Order</span>
+        <span id="checkout-btn-total" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₹0</span>
+      </button>
+    </footer>
+
+    <!-- Order Placed Confirmation Modal -->
+    <div id="checkout-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/60 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[358px] bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-veg">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Confirmed!</h2>
+        </div>
+        <p id="checkout-modal-msg" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Your PeakIt order is on its way in Berinag.
+        </p>
+        <button type="button" onclick="document.getElementById(&#39;checkout-modal&#39;).hidden = true" class="w-full min-h-11 rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="peakit-api.js"></script>
+  <script>
+    const SHIPPING_FEE = 25;
+    const MIN_ORDER = 100;
+
+    let cartItems = [
+      { id: 'aloo-paratha-dahi', name: 'Aloo Paratha + Dahi', note: 'Breakfast', price: 70, qty: 1, veg: true },
+      { id: 'veg-momos', name: 'Veg Momos (8 pcs)', note: 'Fast Food', price: 60, qty: 1, veg: true },
+      { id: 'baal-mithai', name: 'Baal Mithai (250g)', note: 'Berinag Sweet', price: 140, qty: 1, veg: true }
+    ];
+
+    try {
+      const saved = sessionStorage.getItem('peakit_cart');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cartItems = parsed;
+        }
+      }
+    } catch (err) {}
+
+    function changeItemQty(index, delta) {
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cart-items-list');
+      const alertEl = document.getElementById('min-order-alert');
+      const alertText = document.getElementById('min-order-alert-text');
+      const subtotalEl = document.getElementById('bill-subtotal');
+      const shippingEl = document.getElementById('bill-shipping');
+      const totalEl = document.getElementById('bill-total');
+      const btnEl = document.getElementById('checkout-submit-btn');
+      const btnLabelEl = document.getElementById('checkout-btn-label');
+      const btnTotalEl = document.getElementById('checkout-btn-total');
+
+      if (cartItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Your cart is empty.</p>
+            <a href="index.html" class="inline-flex items-center justify-center min-h-10 px-gutter-lg rounded-full bg-brand-green text-on-brand-green font-headline text-label-md">
+              <span data-design-text-token="label-md">Browse Berinag Menu</span>
+            </a>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cartItems.map((item, idx) => `
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-4 h-4 rounded-sm border ${item.veg ? 'border-veg' : 'border-non-veg'} flex items-center justify-center shrink-0" aria-label="${item.veg ? 'Veg' : 'Non-Veg'}">
+                <span class="w-2 h-2 rounded-full ${item.veg ? 'bg-veg' : 'bg-non-veg'}"></span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.note} • ₹${item.price}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <div class="inline-flex items-center gap-gutter-xs rounded-full bg-brand-green text-on-brand-green px-gutter-sm py-1">
+                <button type="button" onclick="changeItemQty(${idx}, -1)" aria-label="Decrease ${item.name}" class="w-6 h-6 rounded-full flex items-center justify-center hover:opacity-80">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                </button>
+                <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">${item.qty}</span>
+                <button type="button" onclick="changeItemQty(${idx}, 1)" aria-label="Increase ${item.name}" class="w-6 h-6 rounded-full flex items-center justify-center hover:opacity-80">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
+      const grandTotal = subtotal + shipping;
+
+      subtotalEl.textContent = '₹' + subtotal;
+      shippingEl.textContent = '₹' + shipping;
+      totalEl.textContent = '₹' + grandTotal;
+
+      if (subtotal === 0) {
+        alertEl.hidden = false;
+        alertText.textContent = 'Add at least ₹100 of food to place an order in Berinag.';
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Cart is empty';
+        btnTotalEl.textContent = '₹0';
+      } else if (subtotal < MIN_ORDER) {
+        const diff = MIN_ORDER - subtotal;
+        alertEl.hidden = false;
+        alertText.textContent = 'Add ₹' + diff + ' more to reach the ₹100 minimum order.';
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Add ₹' + diff + ' more (Min ₹100)';
+        btnTotalEl.textContent = '₹' + grandTotal;
+      } else {
+        alertEl.hidden = true;
+        btnEl.disabled = false;
+        btnEl.className = 'w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change flex items-center justify-between';
+        btnLabelEl.textContent = 'Place Order (incl. ₹25 shipping)';
+        btnTotalEl.textContent = '₹' + grandTotal;
+      }
+    }
+
+    function handleCheckout(event) {
+      event.preventDefault();
+      if (window.__sending) return;
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (subtotal < MIN_ORDER) return;
+      window.__sending = true; setTimeout(() => { window.__sending = false; }, 8000);
+      const g = (id) => document.getElementById(id).value;
+      const name = g('cust-name') || 'Customer', phone = g('cust-phone'), area = g('cust-area'), landmark = g('cust-landmark');
+      const payment = (document.querySelector('input[name="payment"]:checked') || {}).value || '';
+      const total = subtotal + SHIPPING_FEE;
+      const orderId = 'PK' + Date.now().toString().slice(-6);
+      const items = cartItems.map((i) => i.name + ' x' + i.qty + ' = ₹' + (i.price * i.qty)).join('\n');
+      peakitSend({ type: 'order', orderId, name, phone, area, landmark, payment, items, subtotal, shipping: SHIPPING_FEE, total });
+      const text = 'PEAKIT order ' + orderId + '\n' + items + '\nShipping: ₹' + SHIPPING_FEE + '\nTotal: ₹' + total +
+        '\nName: ' + name + '\nPhone: ' + phone + '\nArea: ' + area + '\nLandmark: ' + landmark + '\nPayment: ' + payment;
+      const msgEl = document.getElementById('checkout-modal-msg');
+      msgEl.textContent = 'Thank you, ' + name + '! Your ₹' + total + ' order (including ₹25 shipping) is saved. Tap below to confirm it on WhatsApp.';
+      const old = document.getElementById('wa-confirm'); if (old) old.remove();
+      const a = document.createElement('a');
+      a.id = 'wa-confirm';
+      a.href = 'https://wa.me/' + PEAKIT.WHATSAPP + '?text=' + encodeURIComponent(text);
+      a.className = 'w-full min-h-11 rounded-full bg-brand-orange text-on-brand-orange font-headline text-label-lg flex items-center justify-center';
+      a.textContent = 'Confirm on WhatsApp';
+      msgEl.insertAdjacentElement('afterend', a);
+      try { sessionStorage.removeItem('peakit_cart'); } catch (err) {}
+      document.getElementById('checkout-modal').hidden = false;
+    }
+
+
+    renderCart();
+  </script>
+
+
+</body></html>

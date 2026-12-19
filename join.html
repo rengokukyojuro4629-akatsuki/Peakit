@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join PeakIt — Partner &amp; Delivery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B4D3E',
+        'on-brand-green': '#FFFFFF',
+        'brand-orange': '#F4A261',
+        'on-brand-orange': '#2F1400',
+        'brand-orange-soft': '#FFEDE3',
+        'on-brand-orange-soft': '#4E2600',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'light-primary': '#1B4D3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BAEED9',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#8E4E14',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC4',
+        'light-on-secondary-container': '#2F1400',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD5',
+        'light-on-tertiary-container': '#34100B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#BAEED9',
+        'dark-secondary': '#FFB780',
+        'dark-on-secondary': '#4E2600',
+        'dark-secondary-container': '#6F3800',
+        'dark-on-secondary-container': '#FFDCC4',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#693A33',
+        'dark-on-tertiary-container': '#FFDAD5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header with Back Button -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="index.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to PeakIt Menu" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Join peakit</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Berinag Partner &amp; Rider Onboarding</span>
+        </div>
+      </div>
+      <img src="peakit-logo.svg" alt="PeakIt logo" class="h-7 w-auto object-contain">
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Partner Type Switcher Tabs -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Partner registration type" class="grid grid-cols-2 gap-gutter-sm p-gutter-xs rounded-lg bg-light-surface-container border border-light-outline-variant">
+          <button role="tab" id="tab-restaurant" aria-selected="true" aria-controls="panel-restaurant" tabindex="0" onclick="switchPartnerTab(&#39;restaurant&#39;)" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-md">Restaurant</span>
+          </button>
+          <button role="tab" id="tab-delivery" aria-selected="false" aria-controls="panel-delivery" tabindex="-1" onclick="switchPartnerTab(&#39;delivery&#39;)" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-high transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">two_wheeler</span>
+            <span data-design-text-token="label-md">Delivery Partner</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Register Your Restaurant -->
+        <section role="tabpanel" id="panel-restaurant" aria-labelledby="tab-restaurant" tabindex="0" class="pt-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs border-b border-light-surface-container pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-brand-green" data-design-text-token="headline-md">
+                Register Your Restaurant
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Fill in your kitchen or sweet shop details to start receiving orders in Berinag.
+              </p>
+            </div>
+
+            <form id="restaurant-form" onsubmit="handleFormSubmit(event, &#39;restaurant&#39;)" class="flex flex-col gap-gutter-md">
+              <!-- Owner Name -->
+              <label for="rest-owner-name" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Your Name</span>
+                <input id="rest-owner-name" name="ownerName" type="text" required placeholder="Enter your full name" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Restaurant Name -->
+              <label for="rest-name" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Restaurant Name</span>
+                <input id="rest-name" name="restaurantName" type="text" required placeholder="e.g. Himalayan Taste Kitchen" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Opening Hours -->
+              <label for="rest-hours" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Opening Hours</span>
+                <input id="rest-hours" name="openingHours" type="text" required placeholder="e.g. 7:00 AM - 10:00 PM" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Phone Number -->
+              <label for="rest-phone" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+                <input id="rest-phone" name="phone" type="tel" inputmode="numeric" required placeholder="10-digit mobile number" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Address -->
+              <label for="rest-address" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Restaurant Address</span>
+                <textarea id="rest-address" name="address" rows="3" required placeholder="Shop/building name, market road, Berinag" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green"></textarea>
+              </label>
+
+              <!-- Submit Button -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 mt-gutter-xs px-gutter-xl py-gutter-md rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Register Restaurant</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Panel 2: Become a Delivery Partner -->
+        <section role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" tabindex="0" hidden class="pt-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs border-b border-light-surface-container pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-brand-green" data-design-text-token="headline-md">
+                Become a Delivery Partner
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Upload your documents and vehicle details to deliver orders in Berinag.
+              </p>
+            </div>
+
+            <form id="delivery-form" onsubmit="handleFormSubmit(event, &#39;delivery&#39;)" class="flex flex-col gap-gutter-md">
+              <!-- Full Name -->
+              <label for="rider-name" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input id="rider-name" name="fullName" type="text" required placeholder="Enter your full name" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Phone Number -->
+              <label for="rider-phone" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+                <input id="rider-phone" name="phone" type="tel" inputmode="numeric" required placeholder="10-digit mobile number" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Your Photo -->
+              <label for="rider-photo" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Your Photo</span>
+                <input id="rider-photo" name="photo" type="file" accept="image/*" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-sm file:mr-gutter-md file:py-gutter-xs file:px-gutter-md file:rounded-full file:border-0 file:bg-brand-green file:text-on-brand-green file:font-label file:text-label-sm">
+              </label>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant">Your documents are used only to verify you as a PEAKIT rider.</p>
+              <!-- Driving License (DL) -->
+              <label for="rider-dl" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Driving License (DL)</span>
+                <input id="rider-dl" name="drivingLicense" type="file" accept="image/*" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-sm file:mr-gutter-md file:py-gutter-xs file:px-gutter-md file:rounded-full file:border-0 file:bg-brand-green file:text-on-brand-green file:font-label file:text-label-sm">
+              </label>
+
+              <!-- Vehicle Picture -->
+              <label for="rider-vehicle-pic" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vehicle Picture</span>
+                <input id="rider-vehicle-pic" name="vehiclePicture" type="file" accept="image/*" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-sm file:mr-gutter-md file:py-gutter-xs file:px-gutter-md file:rounded-full file:border-0 file:bg-brand-green file:text-on-brand-green file:font-label file:text-label-sm">
+              </label>
+
+              <!-- Vehicle Number Plate -->
+              <label for="rider-plate" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vehicle Number Plate</span>
+                <input id="rider-plate" name="vehicleNumberPlate" type="text" required placeholder="e.g. UK 05 A 1234" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-on-surface-variant focus:border-brand-green focus:ring-1 focus:ring-brand-green">
+              </label>
+
+              <!-- Submit Button -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 mt-gutter-xs px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Submit Delivery Application</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Submission Confirmation Banner -->
+      <div id="submit-success" hidden class="rounded-lg bg-light-primary-container border border-brand-green p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-md text-light-on-primary-container shrink-0" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-light-on-primary-container" data-design-text-token="title-md">Application Received!</h3>
+          <p id="submit-success-msg" class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+            Thank you for applying to PeakIt Berinag. We will call you shortly.
+          </p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="peakit-api.js"></script>
+  <script>
+    function switchPartnerTab(tab) {
+      const restTab = document.getElementById('tab-restaurant');
+      const delTab = document.getElementById('tab-delivery');
+      const restPanel = document.getElementById('panel-restaurant');
+      const delPanel = document.getElementById('panel-delivery');
+
+      if (tab === 'restaurant') {
+        restTab.setAttribute('aria-selected', 'true');
+        restTab.tabIndex = 0;
+        restTab.className = 'inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change';
+
+        delTab.setAttribute('aria-selected', 'false');
+        delTab.tabIndex = -1;
+        delTab.className = 'inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-high transition duration-state-change ease-state-change';
+
+        restPanel.hidden = false;
+        delPanel.hidden = true;
+      } else {
+        delTab.setAttribute('aria-selected', 'true');
+        delTab.tabIndex = 0;
+        delTab.className = 'inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change';
+
+        restTab.setAttribute('aria-selected', 'false');
+        restTab.tabIndex = -1;
+        restTab.className = 'inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-sm rounded-md text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-high transition duration-state-change ease-state-change';
+
+        delPanel.hidden = false;
+        restPanel.hidden = true;
+      }
+      document.getElementById('submit-success').hidden = true;
+    }
+
+    async function handleFormSubmit(event, type) {
+      event.preventDefault();
+      const form = event.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const box = document.getElementById('submit-success');
+      const msg = document.getElementById('submit-success-msg');
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const payload = { type: type === 'restaurant' ? 'restaurant' : 'rider' };
+        for (const [k, v] of new FormData(form).entries()) {
+          payload[k] = (v instanceof File) ? (v.size ? await peakitCompress(v) : '') : v;
+        }
+        if (!(await peakitSend(payload))) throw new Error('send failed');
+        msg.textContent = type === 'restaurant'
+          ? (payload.restaurantName || 'Your restaurant') + ' has been submitted for PeakIt Berinag. Our team will call you within 24 hours.'
+          : 'Thanks ' + (payload.fullName || 'Partner') + '! Your documents were received. We will call you shortly.';
+        form.reset();
+      } catch (err) {
+        msg.textContent = 'Sorry, something went wrong. Please check your internet and try again, or WhatsApp us on 8126474629.';
+      }
+      btn.disabled = false; btn.innerHTML = label;
+      box.hidden = false;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+  </script>
+
+
+</body></html>
