@@ -3,6 +3,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PeakIt — Berinag Food Delivery</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1B4D3E">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -154,6 +161,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body">
+  <!-- Opening screen with the PeakIt logo, shown once per app launch -->
+  <style>
+    #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #F9FAF7; animation: splash-out .3s ease 1.2s forwards; }
+    #splash img { width: 70%; max-width: 280px; }
+    @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+  </style>
+  <div id="splash"><img src="peakit-logo.svg" alt="PeakIt"></div>
+  <script>
+    try {
+      if (sessionStorage.getItem('peakit_splash')) document.getElementById('splash').remove();
+      sessionStorage.setItem('peakit_splash', '1');
+    } catch (e) {}
+  </script>
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Sticky Header -->
@@ -509,7 +529,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           note: 'Berinag Kitchen',
           price: entry.unitPrice,
           qty: entry.qty,
-          veg: true
+          veg: MENU_SECTIONS.flatMap((s) => s.items).find((i) => i.id === id).veg
         }));
         sessionStorage.setItem('peakit_cart', JSON.stringify(items));
       } catch (err) {}
