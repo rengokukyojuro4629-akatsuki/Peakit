@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeakIt — Berinag Food Delivery</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1B4D3E">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B4D3E',
+        'on-brand-green': '#FFFFFF',
+        'brand-orange': '#F4A261',
+        'on-brand-orange': '#2F1400',
+        'brand-orange-soft': '#FFEDE3',
+        'on-brand-orange-soft': '#4E2600',
+        'veg': '#15803D',
+        'non-veg': '#B91C1C',
+        'light-primary': '#1B4D3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BAEED9',
+        'light-on-primary-container': '#002117',
+        'light-secondary': '#8E4E14',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC4',
+        'light-on-secondary-container': '#2F1400',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD5',
+        'light-on-tertiary-container': '#34100B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#BAEED9',
+        'dark-secondary': '#FFB780',
+        'dark-on-secondary': '#4E2600',
+        'dark-secondary-container': '#6F3800',
+        'dark-on-secondary-container': '#FFDCC4',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#693A33',
+        'dark-on-tertiary-container': '#FFDAD5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <!-- Opening screen with the PeakIt logo, shown once per app launch -->
+  <style>
+    #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #F9FAF7; animation: splash-out .3s ease 1.2s forwards; }
+    #splash img { width: 70%; max-width: 280px; }
+    @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+  </style>
+  <div id="splash"><img src="peakit-logo.svg" alt="PeakIt"></div>
+  <script>
+    try {
+      if (sessionStorage.getItem('peakit_splash')) document.getElementById('splash').remove();
+      sessionStorage.setItem('peakit_splash', '1');
+    } catch (e) {}
+  </script>
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="peakit-logo.svg" alt="PeakIt logo" class="h-8 w-auto object-contain">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm">Berinag</span>
+          </span>
+        </div>
+
+        <a href="join.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-brand-orange text-on-brand-orange font-headline text-label-md hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">handshake</span>
+          <span data-design-text-token="label-md">Join peakit</span>
+        </a>
+      </div>
+
+      <!-- Berinag Delivery Info + Veg/Non-Veg Toggle -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Berinag delivery ₹25 • Min ₹100
+        </p>
+
+        <!-- Veg / Non-Veg Filter Switch -->
+        <div class="inline-flex items-center rounded-full bg-light-surface-container p-0.5 border border-light-outline-variant" role="group" aria-label="Dietary filter">
+          <button type="button" id="filter-all" onclick="setDietFilter(&#39;all&#39;)" class="px-gutter-sm py-1 rounded-full bg-brand-green text-on-brand-green font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" id="filter-veg" onclick="setDietFilter(&#39;veg&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Veg</span>
+          </button>
+          <button type="button" id="filter-nonveg" onclick="setDietFilter(&#39;nonveg&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Non-Veg</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Hero Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-light-outline-variant">
+        <img src="images/image_1.jpg" alt="Freshly cooked aloo paratha, chai, and samosas in Berinag" class="w-full h-40 object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/50 to-transparent flex flex-col justify-end p-gutter-lg">
+          <h1 class="font-headline text-headline-md text-on-brand-green text-balance" data-design-text-token="headline-md">
+            Hot Meals Across Berinag
+          </h1>
+          <p class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">
+            Local kitchens, mithai shops &amp; fast food at your doorstep
+          </p>
+        </div>
+      </section>
+
+      <!-- 6 Section Category Tabs -->
+      <nav aria-label="Food categories" class="sticky top-24 z-20 -mx-gutter-lg px-gutter-lg py-gutter-sm bg-light-surface border-b border-light-outline-variant">
+        <div role="tablist" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+          <button role="tab" aria-selected="true" onclick="selectCategory(&#39;breakfast&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Breakfast</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;lunch&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Lunch</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;dinner&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Dinner</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;fastfood&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Fast Food</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;dessert&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Dessert</span>
+          </button>
+          <button role="tab" aria-selected="false" onclick="selectCategory(&#39;sweets&#39;, this)" class="cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Sweets</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Menu Sections Container (Populated & Managed cleanly) -->
+      <div id="menu-container" class="flex flex-col gap-gutter-xl"></div>
+
+      <!-- Join PeakIt Banner at Bottom of Menu -->
+      <section class="rounded-lg bg-brand-orange-soft border border-brand-orange p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-on-brand-orange-soft" data-design-text-token="headline-sm">
+              Own a Kitchen or Bike in Berinag?
+            </h2>
+            <p class="font-body text-body-md text-on-brand-orange-soft text-pretty" data-design-text-token="body-md">
+              Register your restaurant or become a PeakIt delivery partner in minutes.
+            </p>
+          </div>
+          <span class="material-symbols-outlined text-headline-lg text-on-brand-orange-soft shrink-0" aria-hidden="true">storefront</span>
+        </div>
+        <a href="join.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 transition duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Join peakit Now</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Order Summary Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between text-body-sm font-body text-light-on-surface-variant">
+        <span id="cart-summary-line" data-design-text-token="body-sm">0 items • Berinag Delivery ₹25</span>
+        <span id="cart-min-badge" class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">Min order ₹100</span>
+      </div>
+      <button id="place-order-btn" type="button" disabled onclick="placeOrder()" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between">
+        <span id="order-btn-label" data-design-text-token="label-lg">Add ₹100 to order</span>
+        <span id="order-btn-total" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">₹0</span>
+      </button>
+    </footer>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/60 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-[358px] bg-light-surface-container-lowest rounded-xl p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-veg">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Placed!</h2>
+        </div>
+        <p id="order-modal-text" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Your order is confirmed for delivery in Berinag (includes ₹25 shipping).
+        </p>
+        <button type="button" onclick="closeOrderModal()" class="w-full min-h-[44px] rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="cbd3510cf7b6e42f===../../images/fast_food_momos.jpg|||059497f73716bed1===../../images/sweets_baal_mithai.jpg">
+    const DELIVERY_FEE = 25;
+    const MIN_ORDER = 100;
+
+    const MENU_SECTIONS = [
+      {
+        id: 'breakfast',
+        title: 'Breakfast',
+        subtitle: 'Morning tawa parathas, chai & light bites',
+        items: [
+          { id: 'aloo-paratha-dahi', name: 'Aloo Paratha + Dahi', desc: '2 hot stuffed parathas with fresh curd', price: 70, veg: true },
+          { id: 'b-maggie', name: 'Masala Maggie', desc: 'Hot hill-style masala noodles', price: 45, veg: true },
+          { id: 'chai-2-samosa', name: 'Chai + 2 Samosa', desc: 'Steaming masala tea with 2 crispy samosas', price: 45, veg: true },
+          { id: 'aloo-puri', name: 'Aloo Puri', desc: '4 fluffy puris with spiced potato curry', price: 60, veg: true },
+          { id: 'puri-sabzi', name: 'Puri Sabzi', desc: 'Fresh puris served with seasonal bhaji', price: 60, veg: true },
+          { id: 'bread-omelette', name: 'Bread Omelette', desc: '2-egg masala omelette with toasted bread', price: 60, veg: false }
+        ]
+      },
+      {
+        id: 'lunch',
+        title: 'Lunch',
+        subtitle: 'Hearty thalis, rice bowls & Kumaoni staples',
+        items: [
+          { id: 'daal-chawal', name: 'Daal Chawal', desc: 'Steamed pahadi rice with yellow tadka daal', price: 90, veg: true },
+          { id: 'chicken-rice', name: 'Chicken Rice', desc: 'Homestyle chicken curry with steamed rice', price: 150, veg: false },
+          { id: 'mutton-rice', name: 'Mutton Rice', desc: 'Slow-cooked pahadi mutton curry with rice', price: 210, veg: false },
+          { id: 'l-tawa-roti', name: 'Tawa Roti', desc: 'Fresh whole-wheat flatbread (per piece)', price: 12, veg: true },
+          { id: 'aloo-ke-gutke', name: 'Aloo Ke Gutke', desc: 'Kumaoni spiced roasted baby potatoes', price: 70, veg: true },
+          { id: 'daal-fry', name: 'Daal Fry', desc: 'Tempered arhar daal with jeera & garlic', price: 80, veg: true },
+          { id: 'rajma-chawal', name: 'Rajma Chawal', desc: 'Pahadi rajma cooked thick with steamed rice', price: 100, veg: true }
+        ]
+      },
+      {
+        id: 'dinner',
+        title: 'Dinner',
+        subtitle: 'Fresh rotis, rich curries & warm evening meals',
+        items: [
+          { id: 'd-tawa-roti', name: 'Tawa Roti', desc: 'Soft whole-wheat tawa roti (per piece)', price: 12, veg: true },
+          { id: 'chicken-curry', name: 'Chicken Curry', desc: 'Full plate local-style spiced chicken', price: 170, veg: false },
+          { id: 'mutton-curry', name: 'Mutton Curry', desc: 'Tender bone-in mutton slow-cooked in gravy', price: 230, veg: false },
+          { id: 'mix-sabzi', name: 'Seasonal Sabzi', desc: 'Fresh homestyle vegetable curry', price: 90, veg: true },
+          { id: 'paneer-masala', name: 'Paneer Butter Masala', desc: 'Creamy tomato-cashew paneer gravy', price: 150, veg: true },
+          { id: 'egg-curry', name: 'Egg Curry (2 Eggs)', desc: 'Boiled eggs simmered in onion-tomato masala', price: 120, veg: false }
+        ]
+      },
+      {
+        id: 'fastfood',
+        title: 'Fast Food',
+        subtitle: 'Steaming momos, chowmein & evening snacks',
+        banner: 'https://lh3.googleusercontent.com/aida/ALJJyrAS1yFdT8cW2PLxd3HRt_6XwTA9qyppSVtWtVzzawRE5Zc7QBA1oZtc1cP-8jpMSgte4FVq6UGqMFIzq80g__eZxzhc78uo_VmavRXPjHWP2HVwvPgyyNzYuDdUKCsmUl1n4OjDZL_VppAiRReWHAEIJ56SJTOzp-hy9gVYNvU0h089VTiD_p3burZNVaijIaNPcnu_RP9EaXKvYKytZhNiqiyN0TjcrPTxtJhhKMAgeXZpIIDHrktBVA',
+        bannerAlt: 'Steaming Himalayan momos with red chutney and chowmein',
+        items: [
+          { id: 'veg-momos', name: 'Veg Momos (8 pcs)', desc: 'Steamed cabbage-paneer momos with red chutney', price: 60, veg: true },
+          { id: 'chicken-momos', name: 'Chicken Momos (8 pcs)', desc: 'Juicy minced chicken momos with spicy dip', price: 90, veg: false },
+          { id: 'chowmein', name: 'Veg Chowmein', desc: 'Wok-tossed noodles with crisp vegetables', price: 80, veg: true },
+          { id: 'ff-maggie', name: 'Cheese Masala Maggie', desc: 'Classic mountain maggie topped with cheese', price: 55, veg: true },
+          { id: 'samosa-plate', name: 'Samosa (2 pcs)', desc: 'Crispy potato-pea samosas with tamarind chutney', price: 30, veg: true },
+          { id: 'tea-cup', name: 'Masala Tea', desc: 'Freshly brewed ginger-cardamom chai', price: 20, veg: true },
+          { id: 'hotdog', name: 'Chicken Hotdog', desc: 'Grilled sausage roll with mustard & mayo', price: 70, veg: false }
+        ]
+      },
+      {
+        id: 'dessert',
+        title: 'Dessert',
+        subtitle: 'Kheer, custom pound cakes & chilled ice creams',
+        items: [
+          { id: 'kheer', name: 'Rice Kheer', desc: 'Slow-simmered milk pudding with dry fruits', price: 60, veg: true },
+          { id: 'pastry', name: 'Chocolate Pastry', desc: 'Fresh bakery truffle pastry slice', price: 55, veg: true },
+          { id: 'custom-cake', name: 'Celebration Cake', desc: 'Enter exact pound weight below (₹350 / pound)', price: 350, veg: true, isCake: true },
+          { id: 'vanilla-icecream', name: 'Vanilla Ice Cream', desc: 'Double scoop creamy vanilla', price: 45, veg: true },
+          { id: 'chocolate-icecream', name: 'Chocolate Ice Cream', desc: 'Rich dark chocolate double scoop', price: 55, veg: true },
+          { id: 'butterscotch-icecream', name: 'Butterscotch Ice Cream', desc: 'Crunchy praline butterscotch scoop', price: 55, veg: true },
+          { id: 'strawberry-icecream', name: 'Strawberry Ice Cream', desc: 'Sweet berry-swirl ice cream scoop', price: 50, veg: true }
+        ]
+      },
+      {
+        id: 'sweets',
+        title: 'Sweets',
+        subtitle: 'Authentic Kumaoni mithai & festive classics',
+        banner: 'https://lh3.googleusercontent.com/aida/ALJJyrDTh-MHlBP7Qq6j8__1x_YQO5mTNF-FG7L8HO_MxnmI_nmTtGky9vkr6Addh9TgIn88aeFQb3H86Gsr-06velJS62yHLx5Ul6nCh9P1ND_zcONJZL5muv7TgVWLwPie1bUofYj9C_YLE-5J-OW1LsMYmTq8fX9Kv5pWidMMAAhfQYQeFP75FwAl-EfxJ4V7dUKqUmjxkbFCrUyq9mVEvEQEJqDmN1dxtkZ_zk6vy_4cQ-fq89Pak7D7dyx0lA',
+        bannerAlt: 'Traditional Kumaoni Baal Mithai, Singodi, and Gulab Jamun',
+        items: [
+          { id: 'baal-mithai', name: 'Baal Mithai (250g)', desc: 'Berinag favorite roasted khoya & sugar balls', price: 140, veg: true },
+          { id: 'singodi', name: 'Singodi (250g)', desc: 'Aromatic khoya wrapped in fresh maloo leaf', price: 130, veg: true },
+          { id: 'badam-katli', name: 'Badam Katli (250g)', desc: 'Rich almond fudge diamond slices', price: 220, veg: true },
+          { id: 'kaju-katli', name: 'Kaju Katli (250g)', desc: 'Classic silver-leaf cashew fudge', price: 240, veg: true },
+          { id: 'rasgulla', name: 'Rasgulla (2 pcs)', desc: 'Soft spongy chhena balls in light syrup', price: 50, veg: true },
+          { id: 'gulab-jamun', name: 'Gulab Jamun (2 pcs)', desc: 'Warm khoya dumplings in cardamom syrup', price: 50, veg: true },
+          { id: 'chocolate-mithai', name: 'Chocolate Mithai (250g)', desc: 'Smooth cocoa-khoya barfi squares', price: 150, veg: true }
+        ]
+      }
+    ];
+
+    let activeCategory = 'breakfast';
+    let dietFilter = 'all';
+    const cart = {}; // id -> { name, unitPrice, qty, note }
+    let cakePounds = 1;
+
+    function setDietFilter(mode) {
+      dietFilter = mode;
+      ['all', 'veg', 'nonveg'].forEach((key) => {
+        const btn = document.getElementById('filter-' + key);
+        if (key === mode) {
+          btn.className = 'px-gutter-sm py-1 rounded-full bg-brand-green text-on-brand-green font-label text-label-sm transition duration-state-change ease-state-change';
+        } else {
+          btn.className = 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition duration-state-change ease-state-change';
+        }
+      });
+      renderMenu();
+    }
+
+    function selectCategory(catId, btnEl) {
+      activeCategory = catId;
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.className = 'cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-headline text-label-md transition duration-state-change ease-state-change';
+      });
+      btnEl.setAttribute('aria-selected', 'true');
+      btnEl.className = 'cat-tab shrink-0 min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md transition duration-state-change ease-state-change';
+      renderMenu();
+    }
+
+    function updateCakePounds(val) {
+      const parsed = parseFloat(val);
+      cakePounds = (!isNaN(parsed) && parsed > 0) ? parsed : 1;
+      const preview = document.getElementById('cake-price-preview');
+      if (preview) {
+        preview.textContent = '₹' + Math.round(350 * cakePounds);
+      }
+      if (cart['custom-cake']) {
+        cart['custom-cake'].unitPrice = Math.round(350 * cakePounds);
+        cart['custom-cake'].name = 'Celebration Cake (' + cakePounds + ' pound)';
+        updateCartUI();
+      }
+    }
+
+    function addToCart(itemId) {
+      let found = null;
+      for (const sec of MENU_SECTIONS) {
+        const match = sec.items.find((i) => i.id === itemId);
+        if (match) { found = match; break; }
+      }
+      if (!found) return;
+
+      if (found.isCake) {
+        const price = Math.round(found.price * cakePounds);
+        cart[itemId] = {
+          name: 'Celebration Cake (' + cakePounds + ' pound)',
+          unitPrice: price,
+          qty: (cart[itemId] ? cart[itemId].qty + 1 : 1)
+        };
+      } else {
+        if (!cart[itemId]) {
+          cart[itemId] = { name: found.name, unitPrice: found.price, qty: 1 };
+        } else {
+          cart[itemId].qty += 1;
+        }
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function changeQty(itemId, delta) {
+      if (!cart[itemId]) return;
+      cart[itemId].qty += delta;
+      if (cart[itemId].qty <= 0) {
+        delete cart[itemId];
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0;
+      let subtotal = 0;
+      Object.values(cart).forEach((entry) => {
+        count += entry.qty;
+        subtotal += entry.unitPrice * entry.qty;
+      });
+
+      const summaryEl = document.getElementById('cart-summary-line');
+      const minBadgeEl = document.getElementById('cart-min-badge');
+      const btnEl = document.getElementById('place-order-btn');
+      const btnLabelEl = document.getElementById('order-btn-label');
+      const btnTotalEl = document.getElementById('order-btn-total');
+
+      summaryEl.textContent = count + (count === 1 ? ' item' : ' items') + ' • Berinag Delivery ₹' + DELIVERY_FEE;
+
+      if (subtotal === 0) {
+        minBadgeEl.textContent = 'Min order ₹' + MIN_ORDER;
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-[46px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Add ₹' + MIN_ORDER + ' to order';
+        btnTotalEl.textContent = '₹0';
+      } else if (subtotal < MIN_ORDER) {
+        const remaining = MIN_ORDER - subtotal;
+        minBadgeEl.textContent = 'Add ₹' + remaining + ' more';
+        btnEl.disabled = true;
+        btnEl.className = 'w-full min-h-[46px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg transition duration-state-change ease-state-change disabled:cursor-not-allowed flex items-center justify-between';
+        btnLabelEl.textContent = 'Add ₹' + remaining + ' more (Min ₹100)';
+        btnTotalEl.textContent = '₹' + (subtotal + DELIVERY_FEE);
+      } else {
+        const grandTotal = subtotal + DELIVERY_FEE;
+        minBadgeEl.textContent = 'Min ₹100 met';
+        btnEl.disabled = false;
+        btnEl.className = 'w-full min-h-12 px-gutter-lg py-gutter-sm rounded-full bg-brand-green text-on-brand-green font-headline text-label-lg hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change flex items-center justify-between';
+        btnLabelEl.textContent = 'Proceed to Checkout';
+        btnTotalEl.textContent = '₹' + grandTotal;
+      }
+    }
+
+    function placeOrder() {
+      let subtotal = 0;
+      Object.values(cart).forEach((e) => { subtotal += e.unitPrice * e.qty; });
+      if (subtotal < MIN_ORDER) return;
+      try {
+        const items = Object.entries(cart).map(([id, entry]) => ({
+          id,
+          name: entry.name,
+          note: 'Berinag Kitchen',
+          price: entry.unitPrice,
+          qty: entry.qty,
+          veg: MENU_SECTIONS.flatMap((s) => s.items).find((i) => i.id === id).veg
+        }));
+        sessionStorage.setItem('peakit_cart', JSON.stringify(items));
+      } catch (err) {}
+      window.location.href = 'checkout.html';
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').hidden = true;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      const sec = MENU_SECTIONS.find((s) => s.id === activeCategory);
+      if (!sec) return;
+
+      const filteredItems = sec.items.filter((item) => {
+        if (dietFilter === 'veg') return item.veg;
+        if (dietFilter === 'nonveg') return !item.veg;
+        return true;
+      });
+
+      let html = `
+        <section class="flex flex-col gap-gutter-md" aria-label="${sec.title}">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">${sec.title}</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${sec.subtitle}</p>
+          </div>
+      `;
+
+      if (sec.banner) {
+        html += `
+          <div class="rounded-md overflow-hidden border border-light-outline-variant">
+            <img src="${sec.banner}" alt="${sec.bannerAlt}" class="w-full h-32 object-cover">
+          </div>
+        `;
+      }
+
+      if (filteredItems.length === 0) {
+        html += `
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No ${dietFilter === 'nonveg' ? 'non-veg' : 'veg'} items in ${sec.title}. Switch filter to view all dishes.</p>
+          </div>
+        `;
+      } else {
+        html += `<div class="grid grid-cols-1 gap-gutter-md">`;
+        filteredItems.forEach((item) => {
+          const inCart = cart[item.id];
+          const dotColor = item.veg ? 'border-veg text-veg' : 'border-non-veg text-non-veg';
+          const dotBg = item.veg ? 'bg-veg' : 'bg-non-veg';
+          const displayPrice = item.isCake ? Math.round(item.price * cakePounds) : item.price;
+
+          html += `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
+            >
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="mt-1 w-4 h-4 rounded-sm border ${dotColor} flex items-center justify-center shrink-0" aria-label="${item.veg ? 'Veg' : 'Non-Veg'}">
+                    <span class="w-2 h-2 rounded-full ${dotBg}"></span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.desc}</p>
+                  </div>
+                </div>
+                <span id="${item.isCake ? 'cake-price-preview' : ''}" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹${displayPrice}</span>
+              </div>
+          `;
+
+          if (item.isCake) {
+            html += `
+              <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low rounded-sm px-gutter-md py-gutter-sm border border-light-outline-variant">
+                <label for="cake-pound-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                  Cake Weight (pound):
+                </label>
+                <div class="flex items-center gap-gutter-xs">
+                  <input
+                    id="cake-pound-input"
+                    type="number"
+                    step="0.5"
+                    min="0.5"
+                    max="10"
+                    value="${cakePounds}"
+                    oninput="updateCakePounds(this.value)"
+                    class="w-20 min-h-[36px] px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface text-center focus:border-brand-green focus:ring-1 focus:ring-brand-green"
+                  >
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">pound</span>
+                </div>
+              </div>
+            `;
+          }
+
+          html += `
+              <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-surface-container">
+                <span class="font-label text-label-sm ${item.veg ? 'text-veg' : 'text-non-veg'}" data-design-text-token="label-sm">${item.veg ? 'Veg' : 'Non-Veg'}</span>
+                ${inCart ? `
+                  <div class="inline-flex items-center gap-gutter-sm rounded-full bg-brand-green text-on-brand-green px-gutter-sm py-1">
+                    <button type="button" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full flex items-center justify-center hover:opacity-80">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">${inCart.qty}</span>
+                    <button type="button" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full flex items-center justify-center hover:opacity-80">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                ` : `
+                  <button
+                    type="button"
+                    onclick="addToCart('${item.id}')"
+                    data-component-id="button-with-icon"
+                    data-component-type="button"
+                    data-component-variant="with-icon"
+                    class="inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green font-headline text-label-md hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md">Add</span>
+                  </button>
+                `}
+              </footer>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      html += `</section>`;
+      container.innerHTML = html;
+    }
+
+    renderMenu();
+    updateCartUI();
+  </script>
+
+
+</body></html>
