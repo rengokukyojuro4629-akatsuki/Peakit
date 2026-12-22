@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.peakit.berinag",
+        "sha256_cert_fingerprints": ["EF:6F:EA:18:F3:8E:68:5C:0A:3D:64:C1:CA:4F:C2:EA:E9:E6:34:1E:4C:29:3B:22:E4:41:F1:52:7E:E0:0B:CD"]
+      }
+    }]
